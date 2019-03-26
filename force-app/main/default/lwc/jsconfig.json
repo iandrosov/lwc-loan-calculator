@@ -1,0 +1,21 @@
+{
+    "compilerOptions": {
+        "experimentalDecorators": true,
+        "baseUrl": ".",
+        "paths": {
+            "c/lwc-loan-values-input": [
+                "lwcLoanValuesInput/lwcLoanValuesInput.js"
+            ],
+            "c/lwc-loan-summary": [
+                "lwcLoanSummary/lwcLoanSummary.js"
+            ],
+            "c/lwc-loan-amortization-schedule-view": [
+                "lwcLoanAmortizationScheduleView/lwcLoanAmortizationScheduleView.js"
+            ]
+        }
+    },
+    "include": [
+        "**/*",
+        "../../../../.sfdx/typings/lwc/**/*.d.ts"
+    ]
+}
