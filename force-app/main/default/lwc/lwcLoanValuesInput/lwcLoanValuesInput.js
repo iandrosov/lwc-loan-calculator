@@ -5,14 +5,16 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track principal = 200000;
     @track loanTermMonth = 360;
     @track term = 30;
-    @track rate = 3.2;
+    @track rate = 4;
     @track paymentPerYear = 12;
     @track repaymentStartDate = "2017-09-07";
     @track loanType = 'FHA';
     @track fhaMI = 150;
     @track additionalPrincipal = 0.0;
     @track paymentHOA = 0.0;
-    @track includeValue = ['include'];
+    @track propertyTax = 0.0;
+    @track homeownersInsurance = 0.0;
+    @track includeValue = [];
 
     // Read only values
     @track monthlyPayment = '';
@@ -30,10 +32,18 @@ export default class LwcLoanValuesInput extends LightningElement {
 
     includeLoanAmountChange(event){
         this.includeValue = event.detail.value;
+        // Calculate Total Loan Amount
+        this.totalLoanAmount = this.principal;
+        if(this.loanType === 'FHA'){
+            if(this.includeValue[0] === 'include'){
+                this.totalLoanAmount = this.principal + this.loanTermFHAMI;
+            }
+        }
     }
 
     principalChange(event) {
         this.principal = event.target.value;
+        this.totalLoanAmount = this.principal;
     }
 
     termChange(event) {
@@ -68,6 +78,14 @@ export default class LwcLoanValuesInput extends LightningElement {
 
     paymentHOAChange(event){
         this.paymentHOA = event.target.value;
+    }
+
+    propertyTaxChange(event){
+        this.propertyTax = event.target.value;
+    }
+
+    homeownersInsuranceChange(event){
+        this.homeownersInsurance = event.target.value;
     }
 
     calculateMonthlyPayment() {

@@ -1,6 +1,7 @@
 
 const getTermOptions = () => {
     return [
+        { label: '15 years', value: 15 },
         { label: '20 years', value: 20 },
         { label: '25 years', value: 25 },
         { label: '30 years', value: 30 },

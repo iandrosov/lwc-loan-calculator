@@ -97,6 +97,24 @@
                 onchange={paymentHOAChange}
             ></lightning-input>
 
+            <lightning-input
+                type="number"
+                formatter="currency" 
+                step="0.01"
+                label="Property Tax (Annual)"
+                value={propertyTax}
+                onchange={propertyTaxChange}
+            ></lightning-input>
+
+            <lightning-input
+                type="number"
+                formatter="currency" 
+                step="0.01"
+                label="Homeowners Insurance (Annual)"
+                value={homeownersInsurance}
+                onchange={homeownersInsuranceChange}
+            ></lightning-input>
+
             <p class="slds-m-vertical_small">
                 <lightning-button
                     label="Calculate Monthly Payment"
