@@ -9,8 +9,19 @@
             "c/lwc-loan-summary": [
                 "lwcLoanSummary/lwcLoanSummary.js"
             ],
+<<<<<<< HEAD
             "c/lwc-loan-values-input": [
                 "lwcLoanValuesInput/lwcLoanValuesInput.js"
+=======
+            "c/lwc-loan-amortization-schedule-view": [
+                "lwcLoanAmortizationScheduleView/lwcLoanAmortizationScheduleView.js"
+            ],
+            "c/lwc-mortgage": [
+                "lwcMortgage/lwcMortgage.js"
+            ],
+            "c/lwc-loan-footer": [
+                "lwcLoanFooter/lwcLoanFooter.js"
+>>>>>>> 2d417f7619735f500fe07d84e6f20c77e606daad
             ]
         }
     },
