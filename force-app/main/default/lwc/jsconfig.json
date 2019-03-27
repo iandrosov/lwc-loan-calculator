@@ -11,6 +11,12 @@
             ],
             "c/lwc-loan-amortization-schedule-view": [
                 "lwcLoanAmortizationScheduleView/lwcLoanAmortizationScheduleView.js"
+            ],
+            "c/lwc-mortgage": [
+                "lwcMortgage/lwcMortgage.js"
+            ],
+            "c/lwc-loan-footer": [
+                "lwcLoanFooter/lwcLoanFooter.js"
             ]
         }
     },
