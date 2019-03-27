@@ -1,6 +1,18 @@
 <template>
     <lightning-card title="Loan Summary" icon-name="custom:custom17">
 
+        <!-- Row numbers -->
+        <div class="slds-p-around_medium lgc-bg" style="height: 350px;">
+            <lightning-datatable
+                        key-field="id"
+                        data={data}
+                        show-row-number-column
+                        row-number-offset={rowOffset}
+                        hide-checkbox-column
+                        columns={columns}
+                        >
+            </lightning-datatable>
+        </div>
 
         <c-lwc-loan-footer source="lwc/lwcLoanValuesInput" slot="footer">
             This view provides Mortgage Calculation and Amortization summary

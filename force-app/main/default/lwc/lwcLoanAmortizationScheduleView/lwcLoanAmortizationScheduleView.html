@@ -1,5 +1,18 @@
 <template>
     <lightning-card title="Loan Amortizatio Table" icon-name="custom:custom16">
 
+        <!-- Row numbers -->
+        <div class="slds-p-around_medium lgc-bg" style="height: 500px;">
+            <lightning-datatable
+                        key-field="id"
+                        data={data}
+                        show-row-number-column
+                        row-number-offset={rowOffset}
+                        hide-checkbox-column
+                        columns={columns}
+                        >
+            </lightning-datatable>
+        </div>
+
     </lightning-card>
 </template>
