@@ -9,6 +9,12 @@ const getTermOptions = () => {
         { label: '40 years', value: 40 }
     ];
 };
+/*
+const recordMetadata = {
+    name: 'name',
+    amount: 'currency',
+};
+*/
 
 const getLoanTypeOptions = () => {
     return [
@@ -22,7 +28,7 @@ const calculateFHAMI = (loanTermMonth, fhaMI) => {
     const fhamiLoanTerm = loanTermMonth * fhaMI;
     return fhamiLoanTerm;
 }
-
+// Basic month payment claculation formula
 const calculateMonthlyPayment = (principal, years, rate) => {
     if (principal && years && rate && rate > 0) {
         const monthlyRate = rate / 100 / 12;
@@ -34,4 +40,53 @@ const calculateMonthlyPayment = (principal, years, rate) => {
     return 0;
 };
 
-export { getTermOptions, calculateMonthlyPayment, getLoanTypeOptions, calculateFHAMI };
+// Calculate monthly payment based on discount factor
+const calclatePIPayment = (principal, discount) => {
+    if(principal && discount > 0){
+        const mpayment = principal / discount;
+        return mpayment;
+    }
+    return 0;
+}
+
+// Freedom standard Discount Factor formula implementation
+// [(1 + i) ^n] - 1} / [i(1 + i)^n]
+const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
+    if(numberOfPayments && periodicRate > 0){
+        const discountFactor = 
+            (Math.pow((1 + periodicRate), numberOfPayments) - 1) / (periodicRate * ( Math.pow((1 + periodicRate), numberOfPayments) ));
+        return discountFactor;
+    }
+    return 0;
+};
+
+const calculatePeriodicInterest = (rate, payments) => {
+    if(rate && payments > 0){
+       const periodicInterest = rate / 100 / payments;
+       return periodicInterest;
+    }
+    return 0;
+}
+
+const fetchData = () => {
+    return [
+        {id: 1, name: 'Scheduled P&I payment', amount: 1270.80},
+        {id: 2, name: 'Scheduled number of payments', amount: 360},
+        {id: 3, name: 'Actual number of payments', amount: 210},
+        {id: 4, name: 'Years saved off original loan term', amount: 12.50},
+        {id: 5, name: 'Total early payments', amount: 117086.72},
+        {id: 6, name: 'Regular Principal', amount: 174913.28},
+        {id: 7, name: 'Total interest Paid', amount: 90688.40},
+        {id: 8, name: 'Total Payments', amount: 382688.40},
+        {id: 9, name: 'Lifetime Interest Savings', amount: 74800.80},
+    ];
+}
+
+export { getTermOptions, 
+    calculateMonthlyPayment, 
+    getLoanTypeOptions, 
+    calculateFHAMI,
+    fetchData,
+    calclatePIPayment,
+    calculatePeriodicInterest, 
+    calculateDiscountFactor };

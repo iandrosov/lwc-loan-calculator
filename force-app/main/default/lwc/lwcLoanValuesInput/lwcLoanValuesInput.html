@@ -4,19 +4,27 @@
             <lightning-input
                 type="number"
                 formatter="currency" 
-                step="0.01"
-                label="Loan Amount"
+                label="Loan amount"
                 value={principal}
                 onchange={principalChange}
             ></lightning-input>
 
             <lightning-input
                 type="number"
-                label="Interest Rate"
+                formatter="decimal" 
+                label="Interest rate"
                 value={rate}
                 onchange={rateChange}
             ></lightning-input>
 
+            <lightning-input
+                type="number"
+                label="Loan term (months)"
+                value={loanTermMonth}
+                onchange={loanTermMonthChange}
+            ></lightning-input>
+
+<!-- COMMENTED Customer prefered enter term in months insteda of years
             <lightning-combobox
                 label="Loan Term"
                 value={term}
@@ -24,7 +32,7 @@
                 options={termOptions}
             >
             </lightning-combobox>
-
+-->
             <lightning-input
                 type="number"
                 label="Payments made per year"
@@ -39,6 +47,16 @@
                 onchange={repaymentStartDateChange}
             ></lightning-input>
 
+            <lightning-input
+                type="number"
+                formatter="currency" 
+                step="0.01"
+                label="Additional principle applied monthly"
+                value={additionalPrincipal}
+                onchange={additionalPrincipalChange}
+            ></lightning-input>
+
+            <!-- COMMENETED For simple calculation loan type not used FHA VA etc.
             <lightning-combobox
                 label="Loan Type"
                 value={loanType}
@@ -70,7 +88,7 @@
             value={includeValue}
             onchange={includeLoanAmountChange}></lightning-checkbox-group>
             <p>Selected Values are: {includeValue}</p>
-
+            
             <p>Total Loan Amount</p>
             <lightning-formatted-number
                 format-style="currency"
@@ -78,16 +96,9 @@
                 value={totalLoanAmount}
             >
             </lightning-formatted-number>
+            -->
 
-            <lightning-input
-                type="number"
-                formatter="currency" 
-                step="0.01"
-                label="Additional Principle Applied Monthly"
-                value={additionalPrincipal}
-                onchange={additionalPrincipalChange}
-            ></lightning-input>
-
+<!--
             <lightning-input
                 type="number"
                 formatter="currency" 
@@ -96,12 +107,12 @@
                 value={paymentHOA}
                 onchange={paymentHOAChange}
             ></lightning-input>
-
+-->
             <lightning-input
                 type="number"
                 formatter="currency" 
                 step="0.01"
-                label="Property Tax (Annual)"
+                label="Property Tax (annual)"
                 value={propertyTax}
                 onchange={propertyTaxChange}
             ></lightning-input>
@@ -110,24 +121,38 @@
                 type="number"
                 formatter="currency" 
                 step="0.01"
-                label="Homeowners Insurance (Annual)"
+                label="Homeowners Insurance (annual)"
                 value={homeownersInsurance}
                 onchange={homeownersInsuranceChange}
             ></lightning-input>
 
             <p class="slds-m-vertical_small">
                 <lightning-button
-                    label="Calculate Monthly Payment"
+                    label="Calculate"
                     onclick={calculateMonthlyPayment}
                 ></lightning-button>
             </p>
+           <!-- 
             <p>Monthly Payment</p>
             <lightning-formatted-number
                 format-style="currency"
                 currency-code="USD"
                 value={monthlyPayment}
-            ></lightning-formatted-number
-            ><br />
+            ></lightning-formatted-number>
+            -->
+            <p>Discount Factor</p>
+            <lightning-formatted-number
+                format-style="decimal"
+                value={discountFactor}
+            ></lightning-formatted-number>
+            <p>Periodic INterest</p>
+            <lightning-formatted-number
+                format-style="decimal"
+                value={periodicInterest}
+            ></lightning-formatted-number>
+            
+            <br />
+            
         </div>
 
         <c-lwc-loan-footer source="lwc/lwcLoanValuesInput" slot="footer">

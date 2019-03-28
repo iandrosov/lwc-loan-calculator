@@ -1,13 +1,17 @@
-import { LightningElement, track } from 'lwc';
-import { getTermOptions, calculateMonthlyPayment, getLoanTypeOptions, calculateFHAMI } from 'c/lwcMortgage';
+import { LightningElement, track, wire } from 'lwc';
+import { CurrentPageReference } from 'lightning/navigation';
+import { getTermOptions, calculateMonthlyPayment, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment } from 'c/lwcMortgage';
+import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
-    @track principal = 200000;
-    @track loanTermMonth = 360;
+    @wire(CurrentPageReference) pageRef;
+
+    @track principal = 292000.00;
+    @track loanTermMonth = 360; // default to 30 year term number
     @track term = 30;
-    @track rate = 4;
+    @track rate = 3;
     @track paymentPerYear = 12;
-    @track repaymentStartDate = "2017-09-07";
+    @track repaymentStartDate = "2019-03-27";
     @track loanType = 'FHA';
     @track fhaMI = 150;
     @track additionalPrincipal = 0.0;
@@ -20,6 +24,11 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track monthlyPayment = '';
     @track loanTermFHAMI = '';
     @track totalLoanAmount = '';
+
+    // Calculated Values - hiddden
+    // Periodic interest is calculated = Interest Rate/number of payments per year (rate/paymentPerYear)
+    @track periodicInterest = 0.0;
+    @track discountFactor = 0.0;
 
     termOptions = getTermOptions();
     loanTypeOptions = getLoanTypeOptions();
@@ -46,6 +55,11 @@ export default class LwcLoanValuesInput extends LightningElement {
         this.totalLoanAmount = this.principal;
     }
 
+    loanTermMonthChange(event){
+        this.loanTermMonth = event.target.value;
+    }
+
+    // Handle Loan Term change in Years on drop down list NOT USED
     termChange(event) {
         this.term = parseInt(event.target.value, 10);
     }
@@ -89,10 +103,18 @@ export default class LwcLoanValuesInput extends LightningElement {
     }
 
     calculateMonthlyPayment() {
-        this.monthlyPayment = calculateMonthlyPayment(
-            this.principal,
-            this.term,
-            this.rate
-        );
+
+        this.periodicInterest = calculatePeriodicInterest(this.rate, this.paymentPerYear);
+        this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
+        
+        //this.monthlyPayment = calculateMonthlyPayment(
+        //    this.principal,
+        //    this.term,
+        //    this.rate
+        //);
+
+        this.monthlyPayment = calclatePIPayment(this.principal, this.discountFactor);
+
+        fireEvent(this.pageRef, 'loanSummaryChange', this.monthlyPayment);
     }
 }
