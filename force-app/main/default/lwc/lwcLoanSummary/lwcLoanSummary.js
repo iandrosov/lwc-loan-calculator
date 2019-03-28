@@ -1,32 +1,45 @@
-import { LightningElement, track } from 'lwc';
-import fetchData from 'c/lwcMortgage';
-
-const columns = [
-    { label: 'Label', fieldName: 'name' },
-    { label: 'Amount', fieldName: 'amount', type: 'currency' },
-];
-
-const sample_data = [
-    {id: 1, name: 'Scheduled P&I payment', amount: 1270.80},
-    {id: 2, name: 'Scheduled number of payments', amount: 360},
-    {id: 3, name: 'Actual number of payments', amount: 210},
-    {id: 4, name: 'Years saved off original loan term', amount: 12.50},
-    {id: 5, name: 'Total early payments', amount: 117086.72},
-    {id: 6, name: 'Regular Principal', amount: 174913.28},
-    {id: 7, name: 'Total interest Paid', amount: 90688.40},
-    {id: 8, name: 'Total Payments', amount: 382688.40},
-    {id: 9, name: 'Lifetime Interest Savings', amount: 74800.80},
-];
+import { LightningElement, track, wire } from 'lwc';
+import { registerListener, unregisterAllListeners } from 'c/pubsub';
+import { CurrentPageReference } from 'lightning/navigation';
 
 export default class LwcLoanSummary extends LightningElement {
-    @track data = sample_data;
-    @track columns = columns;
+    @wire(CurrentPageReference) pageRef;
+    @track id = '123';
     @track rowOffset = 0;
-    @track tableLoadingState = true;
-
-    async connectedCallback() {
-        this.data = sample_data; //await fetchData({ amountOfRecords: 100 });
-        this.tableLoadingState = false;
+    // Display values
+    @track eventAmount = 0;
+    @track paymentPerYear = 0;
+    @track actualNumberPayments = 0;
+    @track savedOffOrginalLoan = 0;
+    @track totalEarlyPayments = 0;
+    @track regularPrincipal = 0;
+    @track totalInterestPaid = 0;
+    @track totalPayments = 0;
+    @track lifetimeInterestSavings = 0;
+    
+    connectedCallback() {    
+        // subscribe to loanSummaryChange event
+        registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);
     }
+
+    disconnectedCallback() {
+        // unsubscribe from loanSummaryChange event
+        unregisterAllListeners(this);
+    }
+
+    handleLoanSummaryChange(amount) {
+        this.eventAmount = amount;
+        if(amount>0){
+        // Set sample values
+        this.paymentPerYear = 360;
+        this.actualNumberPayments = 120;
+        this.savedOffOrginalLoan = 12.5;
+        this.totalEarlyPayments = 117086.72;
+        this.regularPrincipal = 174913.28;
+        this.totalInterestPaid = 90688.40;
+        this.totalPayments = 382688.40;
+        this.lifetimeInterestSavings = 74800.48;
+        }
+    }    
 
 }

@@ -1,17 +1,105 @@
 <template>
     <lightning-card title="Loan Summary" icon-name="custom:custom17">
 
-        <!-- Row numbers -->
-        <div class="slds-p-around_medium lgc-bg" style="height: 350px;">
-            <lightning-datatable
-                        key-field="id"
-                        data={data}
-                        show-row-number-column
-                        row-number-offset={rowOffset}
-                        hide-checkbox-column
-                        columns={columns}
-                        >
-            </lightning-datatable>
+        <div class="c-container">
+            <lightning-layout key={id} class="slds-m-vertical_x-small" multiple-rows="true">
+                <lightning-layout-item padding="around-small" size="6">
+                    Scheduled PI payment
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={eventAmount}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="6">
+                    Scheduled number of payments
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="decimal"
+                        value={paymentPerYear}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="6">
+                    Actual number of payments
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="decimal"
+                        value={actualNumberPayments}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="6">
+                    Years saved off original loan term
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="decimal"
+                        value={savedOffOrginalLoan}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+<!--
+                <lightning-layout-item padding="around-small" size="6">
+                    Total early payments
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={totalEarlyPayments}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="6">
+                    Regular Principal
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={regularPrincipal}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="6">
+                    Total interest Paid
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={totalInterestPaid}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+
+                <lightning-layout-item padding="around-small" size="6">
+                    Total Payments
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={totalPayments}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+            -->
+                <lightning-layout-item padding="around-small" size="6">
+                    Lifetime Interest Savings
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={lifetimeInterestSavings}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+
+            </lightning-layout>
         </div>
 
         <c-lwc-loan-footer source="lwc/lwcLoanValuesInput" slot="footer">

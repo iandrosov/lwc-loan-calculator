@@ -40,6 +40,24 @@ const calculateMonthlyPayment = (principal, years, rate) => {
     return 0;
 };
 
+// [(1 + i) ^n] - 1} / [i(1 + i)^n]
+const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
+    if(numberOfPayments && periodicRate > 0){
+        const discountFactor = 
+            (Math.pow((1 + periodicRate), numberOfPayments) - 1) / (periodicRate * ( Math.pow((1 + periodicRate), numberOfPayments) ));
+        return discountFactor;
+    }
+    return 0;
+};
+
+const calculatePeriodicInterest = (rate, payments) => {
+    if(rate && payments > 0){
+       const periodicInterest = this.rate / 100 / this.paymentPerYear;
+       return periodicInterest;
+    }
+    return 0;
+}
+
 const fetchData = () => {
     return [
         {id: 1, name: 'Scheduled P&I payment', amount: 1270.80},
@@ -54,4 +72,10 @@ const fetchData = () => {
     ];
 }
 
-export { getTermOptions, calculateMonthlyPayment, getLoanTypeOptions, calculateFHAMI,fetchData };
+export { getTermOptions, 
+    calculateMonthlyPayment, 
+    getLoanTypeOptions, 
+    calculateFHAMI,
+    fetchData,
+    calculatePeriodicInterest, 
+    calculateDiscountFactor };
