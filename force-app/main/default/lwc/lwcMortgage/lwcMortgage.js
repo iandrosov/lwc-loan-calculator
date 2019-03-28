@@ -28,7 +28,7 @@ const calculateFHAMI = (loanTermMonth, fhaMI) => {
     const fhamiLoanTerm = loanTermMonth * fhaMI;
     return fhamiLoanTerm;
 }
-
+// Basic month payment claculation formula
 const calculateMonthlyPayment = (principal, years, rate) => {
     if (principal && years && rate && rate > 0) {
         const monthlyRate = rate / 100 / 12;
@@ -40,6 +40,16 @@ const calculateMonthlyPayment = (principal, years, rate) => {
     return 0;
 };
 
+// Calculate monthly payment based on discount factor
+const calclatePIPayment = (principal, discount) => {
+    if(principal && discount > 0){
+        const mpayment = principal / discount;
+        return mpayment;
+    }
+    return 0;
+}
+
+// Freedom standard Discount Factor formula implementation
 // [(1 + i) ^n] - 1} / [i(1 + i)^n]
 const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
     if(numberOfPayments && periodicRate > 0){
@@ -52,7 +62,7 @@ const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
 
 const calculatePeriodicInterest = (rate, payments) => {
     if(rate && payments > 0){
-       const periodicInterest = this.rate / 100 / this.paymentPerYear;
+       const periodicInterest = rate / 100 / payments;
        return periodicInterest;
     }
     return 0;
@@ -77,5 +87,6 @@ export { getTermOptions,
     getLoanTypeOptions, 
     calculateFHAMI,
     fetchData,
+    calclatePIPayment,
     calculatePeriodicInterest, 
     calculateDiscountFactor };

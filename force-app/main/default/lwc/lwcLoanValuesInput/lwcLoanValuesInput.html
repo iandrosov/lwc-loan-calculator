@@ -11,6 +11,7 @@
 
             <lightning-input
                 type="number"
+                formatter="decimal" 
                 label="Interest rate"
                 value={rate}
                 onchange={rateChange}
@@ -19,7 +20,7 @@
             <lightning-input
                 type="number"
                 label="Loan term (months)"
-                value={oanTermMonth}
+                value={loanTermMonth}
                 onchange={loanTermMonthChange}
             ></lightning-input>
 

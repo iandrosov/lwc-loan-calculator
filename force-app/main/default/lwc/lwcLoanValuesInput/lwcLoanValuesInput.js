@@ -1,6 +1,6 @@
 import { LightningElement, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, calculateMonthlyPayment, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest } from 'c/lwcMortgage';
+import { getTermOptions, calculateMonthlyPayment, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
@@ -103,13 +103,17 @@ export default class LwcLoanValuesInput extends LightningElement {
     }
 
     calculateMonthlyPayment() {
-        this.monthlyPayment = calculateMonthlyPayment(
-            this.principal,
-            this.term,
-            this.rate
-        );
+
         this.periodicInterest = calculatePeriodicInterest(this.rate, this.paymentPerYear);
         this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
+        
+        //this.monthlyPayment = calculateMonthlyPayment(
+        //    this.principal,
+        //    this.term,
+        //    this.rate
+        //);
+
+        this.monthlyPayment = calclatePIPayment(this.principal, this.discountFactor);
 
         fireEvent(this.pageRef, 'loanSummaryChange', this.monthlyPayment);
     }
