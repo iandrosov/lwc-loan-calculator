@@ -16,7 +16,8 @@ export default class LwcLoanSummary extends LightningElement {
     @track totalInterestPaid = 0;
     @track totalPayments = 0;
     @track lifetimeInterestSavings = 0;
-    
+    @track totalEscrowMonthly = 0;
+
     connectedCallback() {    
         // subscribe to loanSummaryChange event
         registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);
@@ -39,6 +40,8 @@ export default class LwcLoanSummary extends LightningElement {
         this.totalInterestPaid = 90688.40;
         this.totalPayments = 382688.40;
         this.lifetimeInterestSavings = 74800.48;
+
+        this.totalEscrowMonthly = 0;
         }
     }    
 
