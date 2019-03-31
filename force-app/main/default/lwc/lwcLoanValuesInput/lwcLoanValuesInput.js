@@ -104,6 +104,7 @@ export default class LwcLoanValuesInput extends LightningElement {
     }
 
     calculateMonthlyPayment() {
+        var calculateResultEvent;
 
         this.periodicInterest = calculatePeriodicInterest(this.rate, this.paymentPerYear);
         this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
@@ -117,6 +118,26 @@ export default class LwcLoanValuesInput extends LightningElement {
         this.monthlyPayment = calclatePIPayment(this.principal, this.discountFactor);
 
         this.totalEscrowMonthly = (this.propertyTax / this.paymentPerYear) + (this.homeownersInsurance / this.paymentPerYear);
-        fireEvent(this.pageRef, 'loanSummaryChange', this.monthlyPayment);
+ 
+        // assemble event data
+        calculateResultEvent = {
+            loanTermMonth: this.loanTermMonth,
+            periodicInterest: this.periodicInterest,
+            discountFactor: this.discountFactor,
+            monthlyPayment: this.monthlyPayment,
+            paymentPerYear: this.paymentPerYear,
+            actualNumberPayments: this.actualNumberPayments,
+            savedOffOrginalLoan: this.savedOffOrginalLoan,
+            totalEarlyPayments: this.totalEarlyPayments,
+            regularPrincipal: this.regularPrincipal,
+            totalInterestPaid: this.totalInterestPaid,
+            totalPayments: this.totalPayments,
+            lifetimeInterestSavings: this.lifetimeInterestSavings,
+            propertyTax: this.propertyTax,
+            homeownersInsurance: this.homeownersInsurance,
+            totalEscrowMonthly: this.totalEscrowMonthly,
+        }; 
+        // publish event to other components to disp[lay results summary adn escrow]
+        fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
     }
 }

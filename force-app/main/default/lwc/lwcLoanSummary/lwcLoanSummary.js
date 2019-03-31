@@ -28,20 +28,22 @@ export default class LwcLoanSummary extends LightningElement {
         unregisterAllListeners(this);
     }
 
-    handleLoanSummaryChange(amount) {
-        this.eventAmount = amount;
-        if(amount>0){
-        // Set sample values
-        this.paymentPerYear = 360;
-        this.actualNumberPayments = 120;
-        this.savedOffOrginalLoan = 12.5;
-        this.totalEarlyPayments = 117086.72;
-        this.regularPrincipal = 174913.28;
-        this.totalInterestPaid = 90688.40;
-        this.totalPayments = 382688.40;
-        this.lifetimeInterestSavings = 74800.48;
+    handleLoanSummaryChange(result) {
+        if(result){
+           this.eventAmount = result.monthlyPayment;
+           if(this.eventAmount>0){
+              // Set sample values
+                this.paymentPerYear = result.paymentPerYear;
+                this.actualNumberPayments = 120;
+                this.savedOffOrginalLoan = 12.5;
+                this.totalEarlyPayments = 117086.72;
+                this.regularPrincipal = 174913.28;
+                this.totalInterestPaid = 90688.40;
+                this.totalPayments = 382688.40;
+                this.lifetimeInterestSavings = 74800.48;
 
-        this.totalEscrowMonthly = 0;
+                this.totalEscrowMonthly = result.totalEscrowMonthly;
+           }
         }
     }    
 
