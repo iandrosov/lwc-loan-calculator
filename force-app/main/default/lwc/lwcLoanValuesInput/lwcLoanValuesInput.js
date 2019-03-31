@@ -1,6 +1,6 @@
 import { LightningElement, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, calculateMonthlyPayment, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment } from 'c/lwcMortgage';
+import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
@@ -137,6 +137,7 @@ export default class LwcLoanValuesInput extends LightningElement {
             homeownersInsurance: this.homeownersInsurance,
             totalEscrowMonthly: this.totalEscrowMonthly,
         }; 
+
         // publish event to other components to disp[lay results summary adn escrow]
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
     }
