@@ -59,6 +59,13 @@ const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
     }
     return 0;
 };
+// IF(PaymentsPerYear=1,1,MATCH(0.01,End_Bal,-1)+1)),"")
+const calulateActualPaymentNumber = (paymentPerYear, endBalance) => {
+    if (paymentPerYear === 1) {
+        return 1;
+    } 
+    return endBalance-1;
+};
 
 const calculatePeriodicInterest = (rate, payments) => {
     if(rate && payments > 0){
@@ -88,5 +95,6 @@ export { getTermOptions,
     calculateFHAMI,
     fetchData,
     calclatePIPayment,
+    calulateActualPaymentNumber,
     calculatePeriodicInterest, 
     calculateDiscountFactor };
