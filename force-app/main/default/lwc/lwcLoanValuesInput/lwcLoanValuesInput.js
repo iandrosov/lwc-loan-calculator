@@ -109,6 +109,7 @@ export default class LwcLoanValuesInput extends LightningElement {
         this.periodicInterest = calculatePeriodicInterest(this.rate, this.paymentPerYear);
         this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
         
+        // Different calculation not using discount factor
         //this.monthlyPayment = calculateMonthlyPayment(
         //    this.principal,
         //    this.term,
