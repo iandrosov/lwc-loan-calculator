@@ -4,7 +4,7 @@
         <div class="c-container">
             <lightning-layout key={id} class="slds-m-vertical_x-small" multiple-rows="true">
                 <lightning-layout-item padding="around-small" size="6">
-                    Scheduled PI payment
+                    Scheduled P&I payment
                 </lightning-layout-item>
                 <lightning-layout-item padding="around-small" size="6">
                     <lightning-formatted-number
@@ -88,6 +88,18 @@
                     ></lightning-formatted-number>
                 </lightning-layout-item>
             -->
+
+            <lightning-layout-item padding="around-small" size="6">
+                Total Escrows (per month)
+            </lightning-layout-item>
+            <lightning-layout-item padding="around-small" size="6">
+                <lightning-formatted-number
+                    format-style="currency"
+                    currency-code="USD"
+                    value={totalEscrowMonthly}
+                ></lightning-formatted-number>
+            </lightning-layout-item>
+
                 <lightning-layout-item padding="around-small" size="6">
                     Lifetime Interest Savings
                 </lightning-layout-item>
@@ -98,6 +110,7 @@
                         value={lifetimeInterestSavings}
                     ></lightning-formatted-number>
                 </lightning-layout-item>
+
 
             </lightning-layout>
         </div>
