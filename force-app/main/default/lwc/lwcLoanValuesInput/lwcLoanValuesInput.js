@@ -1,4 +1,4 @@
-import { LightningElement, track, wire } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
@@ -25,6 +25,9 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track loanTermFHAMI = '';
     @track totalLoanAmount = '';
     @track totalEscrowMonthly = '';
+
+    // Display flags controll options to show input fields
+    @api showHOADues = false;
 
     // Calculated Values - hiddden
     // Periodic interest is calculated = Interest Rate/number of payments per year (rate/paymentPerYear)
