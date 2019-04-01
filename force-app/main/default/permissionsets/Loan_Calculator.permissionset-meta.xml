@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Loan_Calculator</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Permission set for Loan Calculator app with related components</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Loan Calculator</label>
+</PermissionSet>
