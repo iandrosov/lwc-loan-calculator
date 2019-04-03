@@ -28,6 +28,8 @@ export default class LwcLoanValuesInput extends LightningElement {
 
     // Display flags controll options to show input fields
     @api showHOADues = false;
+    @api showAdditionalPrincipal = false;
+    @api showPaymentsPerYear = false;
 
     // Calculated Values - hiddden
     // Periodic interest is calculated = Interest Rate/number of payments per year (rate/paymentPerYear)

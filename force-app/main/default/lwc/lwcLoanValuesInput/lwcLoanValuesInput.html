@@ -32,12 +32,14 @@
             >
             </lightning-combobox>
 -->
-            <lightning-input
-                type="number"
-                label="Payments made per year"
-                value={paymentPerYear}
-                onchange={paymentPerYearChange}
-            ></lightning-input>
+            <template if:true={showPaymentsPerYear}>
+                <lightning-input
+                    type="number"
+                    label="Payments made per year"
+                    value={paymentPerYear}
+                    onchange={paymentPerYearChange}
+                ></lightning-input>
+            </template>
 
             <lightning-input
                 type="date"
@@ -46,14 +48,16 @@
                 onchange={repaymentStartDateChange}
             ></lightning-input>
 
-            <lightning-input
-                type="number"
-                formatter="currency" 
-                step="0.01"
-                label="Additional principle applied monthly"
-                value={additionalPrincipal}
-                onchange={additionalPrincipalChange}
-            ></lightning-input>
+            <template if:true={showAdditionalPrincipal}>
+                <lightning-input
+                    type="number"
+                    formatter="currency" 
+                    step="0.01"
+                    label="Additional principle applied monthly"
+                    value={additionalPrincipal}
+                    onchange={additionalPrincipalChange}
+                ></lightning-input>
+            </template>
 
             <!-- COMMENETED For simple calculation loan type not used FHA VA etc.
             <lightning-combobox
@@ -97,16 +101,17 @@
             </lightning-formatted-number>
             -->
 
-<!--
-            <lightning-input
-                type="number"
-                formatter="currency" 
-                step="0.01"
-                label="HOA"
-                value={paymentHOA}
-                onchange={paymentHOAChange}
-            ></lightning-input>
--->
+            <template if:true={showHOADues}>
+                <lightning-input
+                    type="number"
+                    formatter="currency" 
+                    step="0.01"
+                    label="HOA"
+                    value={paymentHOA}
+                    onchange={paymentHOAChange}
+                ></lightning-input>
+            </template>
+
             <lightning-input
                 type="number"
                 formatter="currency" 
