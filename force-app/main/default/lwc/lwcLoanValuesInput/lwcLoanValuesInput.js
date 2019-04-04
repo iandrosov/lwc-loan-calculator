@@ -132,6 +132,7 @@ export default class LwcLoanValuesInput extends LightningElement {
             discountFactor: this.discountFactor,
             monthlyPayment: this.monthlyPayment,
             paymentPerYear: this.paymentPerYear,
+            repaymentStartDate: this.repaymentStartDate,
             actualNumberPayments: this.actualNumberPayments,
             savedOffOrginalLoan: this.savedOffOrginalLoan,
             totalEarlyPayments: this.totalEarlyPayments,

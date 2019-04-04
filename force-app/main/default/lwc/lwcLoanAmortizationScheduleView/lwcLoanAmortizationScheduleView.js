@@ -1,4 +1,6 @@
-import { LightningElement, track } from 'lwc';
+import { LightningElement, track, wire } from 'lwc';
+import { registerListener, unregisterAllListeners } from 'c/pubsub';
+import { CurrentPageReference } from 'lightning/navigation';
 
 const columns = [
     { label: 'PMT NO', fieldName: 'id' },
@@ -40,7 +42,8 @@ const sample_data = [
 ];
 
 export default class LwcLoanAmortizationScheduleView extends LightningElement {
-    @track data = sample_data;
+    @wire(CurrentPageReference) pageRef;
+    @track data; // = sample_data;
     @track columns = columns;
     @track rowOffset = 0;
     @track tableLoadingState = true;
@@ -60,5 +63,41 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
         }
     }
 
+    connectedCallback() {    
+        // subscribe to loanSummaryChange event
+        registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);
+    }
 
+    disconnectedCallback() {
+        // unsubscribe from loanSummaryChange event
+        unregisterAllListeners(this);
+    }
+
+    handleLoanSummaryChange(result) {
+        var viewData = []; 
+        var count = 0;  
+        
+        if(result){
+            
+              for (count = 0; count < result.loanTermMonth; ++count) {
+                   let pmtDate = result.repaymentStartDate.getMonth()+count;
+                   viewData.push({id: count + 1,
+                                  pmtdate: pmtDate, 
+                                  beginbalance: 292000, 
+                                  schedulepmt: 1270.80, 
+                                  principalapplied: 562.00, 
+                                  propertytax: 723.17, 
+                                  homeinsurance: 32.50, 
+                                  totalpmt: 1832.80, 
+                                  monthlytotal: 2913.47, 
+                                  principal: 1041.97, 
+                                  interest: 790.83, 
+                                  endbalance: 290958.03, 
+                                  cumulativeinterest: 790.83
+                                });
+              }
+              this.data = viewData;  
+        }
+        
+    }    
 }

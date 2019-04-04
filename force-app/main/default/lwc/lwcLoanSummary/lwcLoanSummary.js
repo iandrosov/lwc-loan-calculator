@@ -30,6 +30,7 @@ export default class LwcLoanSummary extends LightningElement {
 
     handleLoanSummaryChange(result) {
         if(result){
+
            this.eventAmount = result.monthlyPayment;
            if(this.eventAmount>0){
               // Set sample values
@@ -45,6 +46,8 @@ export default class LwcLoanSummary extends LightningElement {
 
                 this.totalEscrowMonthly = result.totalEscrowMonthly;
            }
+           
+
         }
     }    
 

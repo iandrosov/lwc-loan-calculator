@@ -3,30 +3,33 @@
         "experimentalDecorators": true,
         "baseUrl": ".",
         "paths": {
-            "c/lwc-loan-amortization-schedule-view": [
+            "c/lwcLoanAmortizationScheduleView": [
                 "lwcLoanAmortizationScheduleView/lwcLoanAmortizationScheduleView.js"
             ],
-            "c/lwc-loan-summary": [
+            "c/lwcLoanFooter": [
+                "lwcLoanFooter/lwcLoanFooter.js"
+            ],
+            "c/lwcLoanSummary": [
                 "lwcLoanSummary/lwcLoanSummary.js"
             ],
-<<<<<<< HEAD
-            "c/lwc-loan-values-input": [
+            "c/lwcLoanValuesInput": [
                 "lwcLoanValuesInput/lwcLoanValuesInput.js"
-=======
-            "c/lwc-loan-amortization-schedule-view": [
-                "lwcLoanAmortizationScheduleView/lwcLoanAmortizationScheduleView.js"
             ],
-            "c/lwc-mortgage": [
+            "c/lwcMortgage": [
                 "lwcMortgage/lwcMortgage.js"
             ],
-            "c/lwc-loan-footer": [
-                "lwcLoanFooter/lwcLoanFooter.js"
->>>>>>> 2d417f7619735f500fe07d84e6f20c77e606daad
+            "c/pubsub": [
+                "pubsub/pubsub.js"
             ]
         }
     },
     "include": [
         "**/*",
         "../../../../.sfdx/typings/lwc/**/*.d.ts"
-    ]
+    ],
+    "typeAcquisition": {
+        "include": [
+            "jest"
+        ]
+    }
 }
