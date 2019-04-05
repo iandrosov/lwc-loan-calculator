@@ -1,6 +1,6 @@
 import { LightningElement, track, wire } from 'lwc';
 import { registerListener, unregisterAllListeners } from 'c/pubsub';
-import { calculateMonthlyInterest, calculateMonthlyEndBalance } from 'c/lwcMortgage';
+import { calculateMonthlyInterest, calculateMonthlyEndBalance, addMonthDate } from 'c/lwcMortgage';
 import { CurrentPageReference } from 'lightning/navigation';
 
 const columns = [
@@ -87,7 +87,6 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
         var monthEndBalance = 0.0;
         var cumulativeInterest = 0.0;
 
-        var tempDate = new Date(2019, 1, 12);
         var key;
         var propValue;
         if(result){
@@ -101,7 +100,6 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
             totalPayment = result.monthlyPayment + result.additionalPrincipal;
             propertyTax = result.propertyTax / result.paymentPerYear;
             homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
-            console.log('Prop Tax: '+propertyTax+' INsur:'+homeownersInsurance);
 
             for (key in result) {
                 if (Object.prototype.hasOwnProperty.call(result, key)) {
@@ -113,10 +111,9 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
 
             for (count = 0; count < result.loanTermMonth; count++ ) {
             //for (count = 0; count < 4; count++ ) {    
-                   //let pmtDate = result.repaymentStartDate.getMonth()+count;
-                   //this.testDate = pmtDate;
-                   //tempDate = tempDate.setMonth(this.testDate.getMonth() + count);
-
+                   if(count > 0){
+                      this.testDate = addMonthDate(result.repaymentStartDate, count);
+                   } 
                     // Loan balance to display
                     displayLoanBalance = monthLoanBalance;
                     monthInterest = calculateMonthlyInterest(monthLoanBalance,result.rateValue,result.paymentPerYear);

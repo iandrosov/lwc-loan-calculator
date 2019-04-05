@@ -50,6 +50,18 @@ const calculateMonthlyInterest = (balance, rate, payments) => {
     return 0;
 };
 
+// Add number of given month to a date as a string
+const addMonthDate = (datestr, month ) => {
+    var resultDate = new Date("2019-01-12");
+    var newDate;
+    if (datestr && month) {
+        newDate = new Date(datestr);
+        resultDate = newDate;
+        resultDate = resultDate.setMonth(newDate.getMonth() + month);
+    }
+    return resultDate;
+};
+
 // Monthly Ending balance calculation
 // IF([@[SCHEDULED PAYMENT]]+[@[ADDITIONAL PRINCIPAL APPLIED]]<=[@[BEGINNING BALANCE]],[@[BEGINNING BALANCE]]-[@PRINCIPAL],0),"")
 const calculateMonthlyEndBalance = (balance, principal ) => {
@@ -119,4 +131,5 @@ export { getTermOptions,
     calculateMonthlyInterest,
     calculatePeriodicInterest, 
     calculateMonthlyEndBalance,
+    addMonthDate,
     calculateDiscountFactor };
