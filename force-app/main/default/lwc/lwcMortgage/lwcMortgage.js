@@ -40,6 +40,26 @@ const calculateMonthlyPayment = (principal, years, rate) => {
     return 0;
 };
 
+// Amount of interest paied on each monthly payment
+// BEGIN BALANCE * (interestRate/Paymentperyear)
+const calculateMonthlyInterest = (balance, rate, payments) => {
+    if (balance && rate && payments > 0) {
+        const monthlyInterest = balance * (rate / payments);
+        return monthlyInterest;
+    }
+    return 0;
+};
+
+// Monthly Ending balance calculation
+// IF([@[SCHEDULED PAYMENT]]+[@[ADDITIONAL PRINCIPAL APPLIED]]<=[@[BEGINNING BALANCE]],[@[BEGINNING BALANCE]]-[@PRINCIPAL],0),"")
+const calculateMonthlyEndBalance = (balance, principal ) => {
+    if (balance &&  principal > 0) {
+        const monthlyEndBalance = balance - principal;
+        return monthlyEndBalance;
+    }
+    return 0;
+};
+
 // Calculate monthly payment based on discount factor
 const calclatePIPayment = (principal, discount) => {
     if(principal && discount > 0){
@@ -96,5 +116,7 @@ export { getTermOptions,
     fetchData,
     calclatePIPayment,
     calulateActualPaymentNumber,
+    calculateMonthlyInterest,
     calculatePeriodicInterest, 
+    calculateMonthlyEndBalance,
     calculateDiscountFactor };

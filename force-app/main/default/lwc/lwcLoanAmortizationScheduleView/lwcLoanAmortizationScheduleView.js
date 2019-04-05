@@ -1,5 +1,6 @@
 import { LightningElement, track, wire } from 'lwc';
 import { registerListener, unregisterAllListeners } from 'c/pubsub';
+import { calculateMonthlyInterest, calculateMonthlyEndBalance } from 'c/lwcMortgage';
 import { CurrentPageReference } from 'lightning/navigation';
 
 const columns = [
@@ -43,7 +44,7 @@ const sample_data = [
 
 export default class LwcLoanAmortizationScheduleView extends LightningElement {
     @wire(CurrentPageReference) pageRef;
-    @track data; // = sample_data;
+    @track data = []; // = sample_data;
     @track columns = columns;
     @track rowOffset = 0;
     @track tableLoadingState = true;
@@ -51,6 +52,8 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
     @track activeSections = [];
     @track activeSectionsMessage = '';
 
+    @track testValue = 0;
+    @track testDate;
 
     handleSectionToggle(event) {
         const openSections = event.detail.openSections;
@@ -62,7 +65,7 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
                 'Open sections: ' + openSections.join(', ');
         }
     }
-
+    
     connectedCallback() {    
         // subscribe to loanSummaryChange event
         registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);
@@ -74,29 +77,74 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
     }
 
     handleLoanSummaryChange(result) {
-        var viewData = []; 
         var count = 0;  
-        
+        var propertyTax = 0.0;
+        var homeownersInsurance = 0.0;
+        var totalPayment = 0.0;
+        var monthLoanBalance = 0.0;
+        var monthInterest = 0.0;
+        var monthPrincipal = 0.0;
+        var monthEndBalance = 0.0;
+
+        var tempDate = new Date(2019, 1, 12);
+        var key;
+        var propValue;
         if(result){
+            this.data = new Array();
+            //this.data = sample_data;
+            this.testValue = result.loanTermMonth;
+            this.testDate = result.repaymentStartDate;
+            monthLoanBalance = result.loanAmount;
+            //console.log('Event Data: '+result);
+            totalPayment = result.monthlyPayment + result.additionalPrincipal;
+            propertyTax = result.propertyTax / result.paymentPerYear;
+            homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
+            console.log('Prop Tax: '+propertyTax+' INsur:'+homeownersInsurance);
+
+            for (key in result) {
+                if (Object.prototype.hasOwnProperty.call(result, key)) {
+                    propValue = result[key];
             
-              for (count = 0; count < result.loanTermMonth; ++count) {
-                   let pmtDate = result.repaymentStartDate.getMonth()+count;
-                   viewData.push({id: count + 1,
-                                  pmtdate: pmtDate, 
-                                  beginbalance: 292000, 
-                                  schedulepmt: 1270.80, 
-                                  principalapplied: 562.00, 
-                                  propertytax: 723.17, 
-                                  homeinsurance: 32.50, 
-                                  totalpmt: 1832.80, 
+                    console.log(key +' = '+propValue);
+                }
+            }
+
+            for (count = 0; count < result.loanTermMonth; count++ ) {
+            //for (count = 0; count < 4; count++ ) {    
+                   //let pmtDate = result.repaymentStartDate.getMonth()+count;
+                   //this.testDate = pmtDate;
+                   //tempDate = tempDate.setMonth(this.testDate.getMonth() + count);
+                    
+                    monthInterest = calculateMonthlyInterest(monthLoanBalance,result.rateValue,result.paymentPerYear);
+                    monthPrincipal = totalPayment - monthInterest;
+                    monthEndBalance = calculateMonthlyEndBalance(monthLoanBalance, monthPrincipal );
+                    monthLoanBalance = monthLoanBalance - monthPrincipal;
+                    let o = {id: count + 1,
+                                  pmtdate: this.testDate, // TODO FID WAY TO Date calclulate JS
+                                  beginbalance: monthLoanBalance, 
+                                  schedulepmt: result.monthlyPayment, 
+                                  principalapplied: result.additionalPrincipal, 
+                                  propertytax: propertyTax, 
+                                  homeinsurance: homeownersInsurance, 
+                                  totalpmt: totalPayment, 
                                   monthlytotal: 2913.47, 
-                                  principal: 1041.97, 
-                                  interest: 790.83, 
-                                  endbalance: 290958.03, 
-                                  cumulativeinterest: 790.83
-                                });
+                                  principal: monthPrincipal, 
+                                  interest: monthInterest, 
+                                  endbalance: monthEndBalance, 
+                                  cumulativeinterest: 790.83,
+                                };
+                                /** 
+                                for (key in o) {
+                                    if (Object.prototype.hasOwnProperty.call(o, key)) {
+                                        propValue = o[key];
+                                
+                                        console.log('LOOP : '+key +' = '+propValue);
+                                    }
+                                }
+                                **/
+                    this.data.push(o);
               }
-              this.data = viewData;  
+                
         }
         
     }    

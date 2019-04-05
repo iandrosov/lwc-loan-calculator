@@ -127,7 +127,9 @@ export default class LwcLoanValuesInput extends LightningElement {
  
         // assemble event data
         calculateResultEvent = {
+            loanAmount: this.principal,
             loanTermMonth: this.loanTermMonth,
+            rateValue: this.rate / 100,
             periodicInterest: this.periodicInterest,
             discountFactor: this.discountFactor,
             monthlyPayment: this.monthlyPayment,
@@ -141,8 +143,9 @@ export default class LwcLoanValuesInput extends LightningElement {
             totalPayments: this.totalPayments,
             lifetimeInterestSavings: this.lifetimeInterestSavings,
             propertyTax: this.propertyTax,
+            additionalPrincipal: this.additionalPrincipal,
             homeownersInsurance: this.homeownersInsurance,
-            totalEscrowMonthly: this.totalEscrowMonthly,
+            totalEscrowMonthly: this.totalEscrowMonthly
         }; 
 
         // publish event to other components to disp[lay results summary adn escrow]
