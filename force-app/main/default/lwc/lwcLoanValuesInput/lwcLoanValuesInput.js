@@ -9,15 +9,15 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track principal = 292000.00;
     @track loanTermMonth = 360; // default to 30 year term number
     @track term = 30;
-    @track rate = 3;
+    @track rate = 3.25;
     @track paymentPerYear = 12;
     @track repaymentStartDate = "2019-03-27";
     @track loanType = 'FHA';
     @track fhaMI = 150;
-    @track additionalPrincipal = 0.0;
+    @track additionalPrincipal = 500.0;
     @track paymentHOA = 0.0;
-    @track propertyTax = 0.0;
-    @track homeownersInsurance = 0.0;
+    @track propertyTax = 890.0;
+    @track homeownersInsurance = 1200.0;
     @track includeValue = [];
 
     // Read only values
@@ -111,23 +111,23 @@ export default class LwcLoanValuesInput extends LightningElement {
     calculateMonthlyPayment() {
         var calculateResultEvent;
 
-        this.periodicInterest = calculatePeriodicInterest(this.rate, this.paymentPerYear);
-        this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
-        
-        // Different calculation not using discount factor
-        //this.monthlyPayment = calculateMonthlyPayment(
+        // Standard formula calculation not using discount factor
+        // this.monthlyPayment = calculateMonthlyPayment(
         //    this.principal,
         //    this.term,
         //    this.rate
         //);
 
+        this.periodicInterest = calculatePeriodicInterest(this.rate, this.paymentPerYear);
+        this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
         this.monthlyPayment = calclatePIPayment(this.principal, this.discountFactor);
-
         this.totalEscrowMonthly = (this.propertyTax / this.paymentPerYear) + (this.homeownersInsurance / this.paymentPerYear);
  
         // assemble event data
         calculateResultEvent = {
+            loanAmount: this.principal,
             loanTermMonth: this.loanTermMonth,
+            rateValue: this.rate / 100,
             periodicInterest: this.periodicInterest,
             discountFactor: this.discountFactor,
             monthlyPayment: this.monthlyPayment,
@@ -141,8 +141,9 @@ export default class LwcLoanValuesInput extends LightningElement {
             totalPayments: this.totalPayments,
             lifetimeInterestSavings: this.lifetimeInterestSavings,
             propertyTax: this.propertyTax,
+            additionalPrincipal: this.additionalPrincipal,
             homeownersInsurance: this.homeownersInsurance,
-            totalEscrowMonthly: this.totalEscrowMonthly,
+            totalEscrowMonthly: this.totalEscrowMonthly
         }; 
 
         // publish event to other components to disp[lay results summary adn escrow]
