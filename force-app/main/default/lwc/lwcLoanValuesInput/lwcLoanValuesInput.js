@@ -9,15 +9,15 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track principal = 292000.00;
     @track loanTermMonth = 360; // default to 30 year term number
     @track term = 30;
-    @track rate = 3;
+    @track rate = 3.25;
     @track paymentPerYear = 12;
     @track repaymentStartDate = "2019-03-27";
     @track loanType = 'FHA';
     @track fhaMI = 150;
-    @track additionalPrincipal = 0.0;
+    @track additionalPrincipal = 500.0;
     @track paymentHOA = 0.0;
-    @track propertyTax = 0.0;
-    @track homeownersInsurance = 0.0;
+    @track propertyTax = 890.0;
+    @track homeownersInsurance = 1200.0;
     @track includeValue = [];
 
     // Read only values
