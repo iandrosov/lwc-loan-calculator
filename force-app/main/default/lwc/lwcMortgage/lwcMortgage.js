@@ -121,6 +121,7 @@ const calculateAmortizationTable = (result) => {
     var monthEndBalance = 0.0;
     var cumulativeInterest = 0.0;
     var testDate;
+    var actualNumberPayments = 0;
     // Return data
     var data = new Array();
     var resultData;
@@ -128,8 +129,6 @@ const calculateAmortizationTable = (result) => {
     var totalEarlyPayments = 0.0;
     var totalPayments = 0.0;
     var interstSavings = 0.0;
-    var key;
-    var propValue;
     console.log('## Start amortization');
     if (result){
         testDate = result.repaymentStartDate;
@@ -139,7 +138,10 @@ const calculateAmortizationTable = (result) => {
         propertyTax = result.propertyTax / result.paymentPerYear;
         homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
 
-        /** -- Print all property values for debugging --*/
+        /** -- Print all property values for debugging 
+         *     var key;
+    var propValue;
+
         for (key in result) {
             if (Object.prototype.hasOwnProperty.call(result, key)) {
                 propValue = result[key];
@@ -147,6 +149,7 @@ const calculateAmortizationTable = (result) => {
             }
         }
         console.log('## Start FOR LOOP');
+        --*/
         for (count = 0; count < result.loanTermMonth; count++ ) {
             if (count > 0){
                 testDate = addMonthDate(result.repaymentStartDate, count);
@@ -181,6 +184,7 @@ const calculateAmortizationTable = (result) => {
                             };
 
                 data.push(o);
+                actualNumberPayments = count + 1;
                 // Stop Loop if Balance = 0 Pay off
                 if (monthEndBalance === 0){
                     count = result.loanTermMonth+1;
@@ -189,7 +193,7 @@ const calculateAmortizationTable = (result) => {
 
         resultData = {
             dataResult: data,
-            actualNumberPayments: count,
+            actualNumberPayments: actualNumberPayments,
             totalEarlyPayments: totalEarlyPayments,
             totalInterestPaid: cumulativeInterest,
             totalPayments: totalPayments,

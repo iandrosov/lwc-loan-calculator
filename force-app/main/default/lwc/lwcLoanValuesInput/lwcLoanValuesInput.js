@@ -1,6 +1,6 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, alculateAmortizationTable } from 'c/lwcMortgage';
+import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
@@ -18,7 +18,10 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track paymentHOA = 0.0;
     @track propertyTax = 890.0;
     @track homeownersInsurance = 1200.0;
+    @track savedOffOrginalLoan = 0.0;
+    @track regularPrincipal = 0.0;
     @track includeValue = [];
+
 
     // Read only values
     @track monthlyPayment = '';
@@ -153,17 +156,17 @@ export default class LwcLoanValuesInput extends LightningElement {
             totalPayments: totalPayments,
         }; 
         console.log('## Start calculation');
-        data = alculateAmortizationTable(calculateResultEvent);
+        data = calculateAmortizationTable(calculateResultEvent);
         calculateResultEvent.actualNumberPayments = data.actualNumberPayments;
         calculateResultEvent.totalEarlyPayments = data.totalEarlyPayments;
         calculateResultEvent.totalInterestPaid = data.totalInterestPaid;
         calculateResultEvent.totalPayments = data.totalPayments;
         calculateResultEvent.lifetimeInterestSavings = data.interstSavings;
-        console.log('## End calculation');
+ 
         // publish event to other components to disp[lay results summary and escrow
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
         // Publish event with Amortization tabel data for display
-        //fireEvent(this.pageRef, 'loanAmortizationChange', data.dataResult);
+        fireEvent(this.pageRef, 'loanAmortizationChange', data.dataResult);
 
     }
 }

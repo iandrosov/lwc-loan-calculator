@@ -67,7 +67,7 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
     
     connectedCallback() {    
         // subscribe to loanSummaryChange event
-        registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);
+        registerListener('loanAmortizationChange', this.handleLoanAmortizationChange, this);
     }
 
     disconnectedCallback() {
@@ -75,7 +75,7 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
         unregisterAllListeners(this);
     }
 
-    handleLoanSummaryChange(result) {
+    handleLoanAmortizationChange(result) {
         this.data = new Array();
         if(result && result.dataResult){
             this.data = result.dataResult;
