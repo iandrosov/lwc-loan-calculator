@@ -35,15 +35,13 @@ export default class LwcLoanSummary extends LightningElement {
            if(this.eventAmount > 0){
               // Set sample values
                 this.paymentPerYear = result.loanTermMonth; // Total scheduled payments
-                this.actualNumberPayments = 120;
+                this.actualNumberPayments = result.actualNumberPayments; //120;
                 this.savedOffOrginalLoan = (result.loanTermMonth - this.actualNumberPayments) / result.paymentPerYear;
-                this.totalEarlyPayments = 117086.72;
+                this.totalEarlyPayments = result.totalEarlyPayments; //117086.72;
                 this.regularPrincipal = 174913.28;
-                this.totalInterestPaid = 90688.40;
-                this.totalPayments = 382688.40;
-                
-                this.lifetimeInterestSavings = 74800.48;
-
+                this.totalInterestPaid = result.totalInterestPaid; //90688.40;
+                this.totalPayments = result.totalPayments; //382688.40;               
+                this.lifetimeInterestSavings = result.interstSavings; //74800.48;
                 this.totalEscrowMonthly = result.totalEscrowMonthly;
            }
 

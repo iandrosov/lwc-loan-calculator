@@ -76,6 +76,12 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
     }
 
     handleLoanSummaryChange(result) {
+        this.data = new Array();
+        if(result && result.dataResult){
+            this.data = result.dataResult;
+        }
+
+/**
         var count = 0;  
         var propertyTax = 0.0;
         var homeownersInsurance = 0.0;
@@ -110,7 +116,6 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
             }
 
             for (count = 0; count < result.loanTermMonth; count++ ) {
-            //for (count = 0; count < 4; count++ ) {    
                    if(count > 0){
                       this.testDate = addMonthDate(result.repaymentStartDate, count);
                    } 
@@ -138,15 +143,6 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
                                   endbalance: monthEndBalance, 
                                   cumulativeinterest: cumulativeInterest,
                                 };
-                                /** 
-                                for (key in o) {
-                                    if (Object.prototype.hasOwnProperty.call(o, key)) {
-                                        propValue = o[key];
-                                
-                                        console.log('LOOP : '+key +' = '+propValue);
-                                    }
-                                }
-                                **/
                     this.data.push(o);
                     // Stop Loop if Balance = 0 Pay off
                     if(monthEndBalance === 0){
@@ -155,6 +151,7 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
               }
                 
         }
-        
-    }    
+    **/    
+    }   
+     
 }
