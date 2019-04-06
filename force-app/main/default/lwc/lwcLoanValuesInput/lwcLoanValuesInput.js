@@ -1,6 +1,6 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment } from 'c/lwcMortgage';
+import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
@@ -18,7 +18,10 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track paymentHOA = 0.0;
     @track propertyTax = 890.0;
     @track homeownersInsurance = 1200.0;
+    @track savedOffOrginalLoan = 0.0;
+    @track regularPrincipal = 0.0;
     @track includeValue = [];
+
 
     // Read only values
     @track monthlyPayment = '';
@@ -35,6 +38,7 @@ export default class LwcLoanValuesInput extends LightningElement {
     // Periodic interest is calculated = Interest Rate/number of payments per year (rate/paymentPerYear)
     @track periodicInterest = 0.0;
     @track discountFactor = 0.0;
+    @track lifetimeInterestSavings = 0.0;
 
     termOptions = getTermOptions();
     loanTypeOptions = getLoanTypeOptions();
@@ -110,7 +114,13 @@ export default class LwcLoanValuesInput extends LightningElement {
 
     calculateMonthlyPayment() {
         var calculateResultEvent;
+        var data;
 
+        var actualNumberPayments = 0;
+        var totalEarlyPayments = 0.0;
+        var totalInterestPaid = 0.0;            
+        var totalPayments = 0.0;    
+    
         // Standard formula calculation not using discount factor
         // this.monthlyPayment = calculateMonthlyPayment(
         //    this.principal,
@@ -133,20 +143,30 @@ export default class LwcLoanValuesInput extends LightningElement {
             monthlyPayment: this.monthlyPayment,
             paymentPerYear: this.paymentPerYear,
             repaymentStartDate: this.repaymentStartDate,
-            actualNumberPayments: this.actualNumberPayments,
             savedOffOrginalLoan: this.savedOffOrginalLoan,
-            totalEarlyPayments: this.totalEarlyPayments,
             regularPrincipal: this.regularPrincipal,
-            totalInterestPaid: this.totalInterestPaid,
-            totalPayments: this.totalPayments,
             lifetimeInterestSavings: this.lifetimeInterestSavings,
             propertyTax: this.propertyTax,
             additionalPrincipal: this.additionalPrincipal,
             homeownersInsurance: this.homeownersInsurance,
-            totalEscrowMonthly: this.totalEscrowMonthly
+            totalEscrowMonthly: this.totalEscrowMonthly,
+            actualNumberPayments: actualNumberPayments,
+            totalEarlyPayments: totalEarlyPayments,
+            totalInterestPaid: totalInterestPaid,            
+            totalPayments: totalPayments,
         }; 
-
-        // publish event to other components to disp[lay results summary adn escrow]
+        console.log('## Start calculation');
+        data = calculateAmortizationTable(calculateResultEvent);
+        calculateResultEvent.actualNumberPayments = data.actualNumberPayments;
+        calculateResultEvent.totalEarlyPayments = data.totalEarlyPayments;
+        calculateResultEvent.totalInterestPaid = data.totalInterestPaid;
+        calculateResultEvent.totalPayments = data.totalPayments;
+        calculateResultEvent.lifetimeInterestSavings = data.interstSavings;
+ 
+        // publish event to other components to disp[lay results summary and escrow
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
+        // Publish event with Amortization tabel data for display
+        fireEvent(this.pageRef, 'loanAmortizationChange', data.dataResult);
+
     }
 }

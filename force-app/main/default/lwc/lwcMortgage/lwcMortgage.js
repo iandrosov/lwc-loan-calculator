@@ -27,7 +27,8 @@ const getLoanTypeOptions = () => {
 const calculateFHAMI = (loanTermMonth, fhaMI) => {
     const fhamiLoanTerm = loanTermMonth * fhaMI;
     return fhamiLoanTerm;
-}
+};
+
 // Basic month payment claculation formula
 const calculateMonthlyPayment = (principal, years, rate) => {
     if (principal && years && rate && rate > 0) {
@@ -79,7 +80,7 @@ const calclatePIPayment = (principal, discount) => {
         return mpayment;
     }
     return 0;
-}
+};
 
 // Freedom standard Discount Factor formula implementation
 // [(1 + i) ^n] - 1} / [i(1 + i)^n]
@@ -105,8 +106,107 @@ const calculatePeriodicInterest = (rate, payments) => {
        return periodicInterest;
     }
     return 0;
-}
+};
 
+// Build Loan period amortization table
+const calculateAmortizationTable = (result) => {
+    var count = 0;  
+    var propertyTax = 0.0;
+    var homeownersInsurance = 0.0;
+    var totalPayment = 0.0;
+    var monthLoanBalance = 0.0;
+    var displayLoanBalance = 0.0;
+    var monthInterest = 0.0;
+    var monthPrincipal = 0.0;
+    var monthEndBalance = 0.0;
+    var cumulativeInterest = 0.0;
+    var testDate;
+    var actualNumberPayments = 0;
+    // Return data
+    var data = new Array();
+    var resultData;
+    // Calculation vaues to return
+    var totalEarlyPayments = 0.0;
+    var totalPayments = 0.0;
+    var interstSavings = 0.0;
+    console.log('## Start amortization');
+    if (result){
+        testDate = result.repaymentStartDate;
+        monthLoanBalance = result.loanAmount;
+        displayLoanBalance = result.loanAmount;
+        totalPayment = result.monthlyPayment + result.additionalPrincipal;
+        propertyTax = result.propertyTax / result.paymentPerYear;
+        homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
+
+        /** -- Print all property values for debugging 
+         *     var key;
+    var propValue;
+
+        for (key in result) {
+            if (Object.prototype.hasOwnProperty.call(result, key)) {
+                propValue = result[key];
+                console.log(key +' = '+propValue);
+            }
+        }
+        console.log('## Start FOR LOOP');
+        --*/
+        for (count = 0; count < result.loanTermMonth; count++ ) {
+            if (count > 0){
+                testDate = addMonthDate(result.repaymentStartDate, count);
+            } 
+            // Loan balance to display
+            displayLoanBalance = monthLoanBalance;
+            // Calulations
+            if (result.additionalPrincipal){
+                totalEarlyPayments += result.additionalPrincipal;
+            }
+            monthInterest = calculateMonthlyInterest(monthLoanBalance,result.rateValue,result.paymentPerYear);
+            cumulativeInterest += monthInterest;
+            monthPrincipal = totalPayment - monthInterest;
+            if (monthLoanBalance > monthPrincipal){
+                monthEndBalance = calculateMonthlyEndBalance(monthLoanBalance, monthPrincipal );
+                monthLoanBalance = monthLoanBalance - monthPrincipal;
+            }else{
+                monthEndBalance = 0.0;
+            }
+                let o = {id: count + 1,
+                              pmtdate: testDate,
+                              beginbalance: displayLoanBalance, 
+                              schedulepmt: result.monthlyPayment, 
+                              principalapplied: result.additionalPrincipal, 
+                              propertytax: propertyTax, 
+                              homeinsurance: homeownersInsurance, 
+                              totalpmt: totalPayment, 
+                              principal: monthPrincipal, 
+                              interest: monthInterest, 
+                              endbalance: monthEndBalance, 
+                              cumulativeinterest: cumulativeInterest,
+                            };
+
+                data.push(o);
+                totalPayments += totalPayment;
+                actualNumberPayments = count + 1;
+                // Stop Loop if Balance = 0 Pay off
+                if (monthEndBalance === 0){
+                    count = result.loanTermMonth+1;
+                }                    
+        }
+        // calculate savings
+        // (LoanPeriod*ScheduledPayment-LoanAmount) - (TotalPayments-LoanAmount)
+        interstSavings = ((result.loanTermMonth * result.monthlyPayment) - result.loanAmount) - (totalPayments - result.loanAmount);
+        resultData = {
+            dataResult: data,
+            actualNumberPayments: actualNumberPayments,
+            totalEarlyPayments: totalEarlyPayments,
+            totalInterestPaid: cumulativeInterest,
+            totalPayments: totalPayments,
+            interstSavings: interstSavings,
+        };
+    }
+    return resultData;
+};
+
+// Sample data method
 const fetchData = () => {
     return [
         {id: 1, name: 'Scheduled P&I payment', amount: 1270.80},
@@ -119,7 +219,7 @@ const fetchData = () => {
         {id: 8, name: 'Total Payments', amount: 382688.40},
         {id: 9, name: 'Lifetime Interest Savings', amount: 74800.80},
     ];
-}
+};
 
 export { getTermOptions, 
     calculateMonthlyPayment, 
@@ -131,5 +231,6 @@ export { getTermOptions,
     calculateMonthlyInterest,
     calculatePeriodicInterest, 
     calculateMonthlyEndBalance,
+    calculateAmortizationTable,
     addMonthDate,
     calculateDiscountFactor };

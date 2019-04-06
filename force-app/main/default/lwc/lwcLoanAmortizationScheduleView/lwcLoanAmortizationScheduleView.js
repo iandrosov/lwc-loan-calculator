@@ -67,7 +67,7 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
     
     connectedCallback() {    
         // subscribe to loanSummaryChange event
-        registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);
+        registerListener('loanAmortizationChange', this.handleLoanAmortizationChange, this);
     }
 
     disconnectedCallback() {
@@ -75,86 +75,11 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
         unregisterAllListeners(this);
     }
 
-    handleLoanSummaryChange(result) {
-        var count = 0;  
-        var propertyTax = 0.0;
-        var homeownersInsurance = 0.0;
-        var totalPayment = 0.0;
-        var monthLoanBalance = 0.0;
-        var displayLoanBalance = 0.0;
-        var monthInterest = 0.0;
-        var monthPrincipal = 0.0;
-        var monthEndBalance = 0.0;
-        var cumulativeInterest = 0.0;
-
-        var key;
-        var propValue;
+    handleLoanAmortizationChange(result) {
+        this.data = new Array();
         if(result){
-            this.data = new Array();
-            //this.data = sample_data;
-            this.testValue = result.loanTermMonth;
-            this.testDate = result.repaymentStartDate;
-            monthLoanBalance = result.loanAmount;
-            displayLoanBalance = result.loanAmount;
-            //console.log('Event Data: '+result);
-            totalPayment = result.monthlyPayment + result.additionalPrincipal;
-            propertyTax = result.propertyTax / result.paymentPerYear;
-            homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
-
-            for (key in result) {
-                if (Object.prototype.hasOwnProperty.call(result, key)) {
-                    propValue = result[key];
-            
-                    console.log(key +' = '+propValue);
-                }
-            }
-
-            for (count = 0; count < result.loanTermMonth; count++ ) {
-            //for (count = 0; count < 4; count++ ) {    
-                   if(count > 0){
-                      this.testDate = addMonthDate(result.repaymentStartDate, count);
-                   } 
-                    // Loan balance to display
-                    displayLoanBalance = monthLoanBalance;
-                    monthInterest = calculateMonthlyInterest(monthLoanBalance,result.rateValue,result.paymentPerYear);
-                    cumulativeInterest += monthInterest;
-                    monthPrincipal = totalPayment - monthInterest;
-                    if(monthLoanBalance > monthPrincipal){
-                        monthEndBalance = calculateMonthlyEndBalance(monthLoanBalance, monthPrincipal );
-                        monthLoanBalance = monthLoanBalance - monthPrincipal;
-                    }else{
-                        monthEndBalance = 0.0;
-                    }
-                    let o = {id: count + 1,
-                                  pmtdate: this.testDate, // TODO FID WAY TO Date calclulate JS
-                                  beginbalance: displayLoanBalance, 
-                                  schedulepmt: result.monthlyPayment, 
-                                  principalapplied: result.additionalPrincipal, 
-                                  propertytax: propertyTax, 
-                                  homeinsurance: homeownersInsurance, 
-                                  totalpmt: totalPayment, 
-                                  principal: monthPrincipal, 
-                                  interest: monthInterest, 
-                                  endbalance: monthEndBalance, 
-                                  cumulativeinterest: cumulativeInterest,
-                                };
-                                /** 
-                                for (key in o) {
-                                    if (Object.prototype.hasOwnProperty.call(o, key)) {
-                                        propValue = o[key];
-                                
-                                        console.log('LOOP : '+key +' = '+propValue);
-                                    }
-                                }
-                                **/
-                    this.data.push(o);
-                    // Stop Loop if Balance = 0 Pay off
-                    if(monthEndBalance === 0){
-                        count = result.loanTermMonth+1;
-                    }
-              }
-                
+            this.data = result;
         }
-        
-    }    
+    }   
+     
 }
