@@ -184,13 +184,16 @@ const calculateAmortizationTable = (result) => {
                             };
 
                 data.push(o);
+                totalPayments += totalPayment;
                 actualNumberPayments = count + 1;
                 // Stop Loop if Balance = 0 Pay off
                 if (monthEndBalance === 0){
                     count = result.loanTermMonth+1;
                 }                    
         }
-
+        // calculate savings
+        // (LoanPeriod*ScheduledPayment-LoanAmount) - (TotalPayments-LoanAmount)
+        interstSavings = ((result.loanTermMonth * result.monthlyPayment) - result.loanAmount) - (totalPayments - result.loanAmount);
         resultData = {
             dataResult: data,
             actualNumberPayments: actualNumberPayments,
