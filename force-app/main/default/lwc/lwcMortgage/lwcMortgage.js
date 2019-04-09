@@ -128,7 +128,7 @@ const calculateAmortizationTable = (result) => {
     // Calculation vaues to return
     var totalEarlyPayments = 0.0;
     var totalPayments = 0.0;
-    var interstSavings = 0.0;
+    var interestSavings = 0.0;
     console.log('## Start amortization');
     if (result){
         testDate = result.repaymentStartDate;
@@ -193,14 +193,14 @@ const calculateAmortizationTable = (result) => {
         }
         // calculate savings
         // (LoanPeriod*ScheduledPayment-LoanAmount) - (TotalPayments-LoanAmount)
-        interstSavings = ((result.loanTermMonth * result.monthlyPayment) - result.loanAmount) - (totalPayments - result.loanAmount);
+        interestSavings = ((result.loanTermMonth * result.monthlyPayment) - result.loanAmount) - (totalPayments - result.loanAmount);
         resultData = {
             dataResult: data,
             actualNumberPayments: actualNumberPayments,
             totalEarlyPayments: totalEarlyPayments,
             totalInterestPaid: cumulativeInterest,
             totalPayments: totalPayments,
-            interstSavings: interstSavings,
+            interestSavings: interestSavings,
         };
     }
     return resultData;

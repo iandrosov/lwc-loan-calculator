@@ -155,13 +155,13 @@ export default class LwcLoanValuesInput extends LightningElement {
             totalInterestPaid: totalInterestPaid,            
             totalPayments: totalPayments,
         }; 
-        console.log('## Start calculation');
+        
         data = calculateAmortizationTable(calculateResultEvent);
         calculateResultEvent.actualNumberPayments = data.actualNumberPayments;
         calculateResultEvent.totalEarlyPayments = data.totalEarlyPayments;
         calculateResultEvent.totalInterestPaid = data.totalInterestPaid;
         calculateResultEvent.totalPayments = data.totalPayments;
-        calculateResultEvent.lifetimeInterestSavings = data.interstSavings;
+        calculateResultEvent.lifetimeInterestSavings = data.interestSavings;
  
         // publish event to other components to disp[lay results summary and escrow
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);

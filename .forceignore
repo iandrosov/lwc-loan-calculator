@@ -8,7 +8,11 @@ package.xml
 **/jsconfig.json
 **/.eslintrc.json
 
+
 # LWC Jest
 **/__tests__/**
 
 AppSwitcher.appMenu
+
+force-app/main/default/profiles/Admin.profile
+force-app/main/default/profiles/Admin.profile-meta.xml

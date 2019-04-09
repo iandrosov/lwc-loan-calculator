@@ -41,7 +41,7 @@ export default class LwcLoanSummary extends LightningElement {
                 this.regularPrincipal = 174913.28;
                 this.totalInterestPaid = result.totalInterestPaid; //90688.40;
                 this.totalPayments = result.totalPayments; //382688.40;               
-                this.lifetimeInterestSavings = result.interstSavings; //74800.48;
+                this.lifetimeInterestSavings = result.lifetimeInterestSavings; //74800.48;
                 this.totalEscrowMonthly = result.totalEscrowMonthly;
            }
 
