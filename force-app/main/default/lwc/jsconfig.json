@@ -20,6 +20,12 @@
             ],
             "c/pubsub": [
                 "pubsub/pubsub.js"
+            ],
+            "c/lwcLoadSpinner": [
+                "lwcLoadSpinner/lwcLoadSpinner.js"
+            ],
+            "c/lwcLoanCalculator": [
+                "lwcLoanCalculator/lwcLoanCalculator.js"
             ]
         }
     },

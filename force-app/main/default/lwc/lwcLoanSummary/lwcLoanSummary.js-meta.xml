@@ -7,4 +7,12 @@
         <target>lightning__RecordPage</target>
         <target>lightning__HomePage</target>
     </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage, lightning__HomePage, lightning__RecordPage">
+            <property name="showTotalEscrow" label="Show Total Escrows (per month)" type="Boolean" />
+            <property name="showTotalEarlyPayments" label="Show Total early payments" type="Boolean" />
+            <property name="showTotalPayments" label="Show Total Payments" type="Boolean" />
+            <property name="showTotalInterestPaid" label="Show Total Interest Paid" type="Boolean" />
+        </targetConfig>
+    </targetConfigs>    
 </LightningComponentBundle>

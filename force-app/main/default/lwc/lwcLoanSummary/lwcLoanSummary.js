@@ -1,4 +1,4 @@
-import { LightningElement, track, wire } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
 import { registerListener, unregisterAllListeners } from 'c/pubsub';
 import { CurrentPageReference } from 'lightning/navigation';
 
@@ -18,6 +18,11 @@ export default class LwcLoanSummary extends LightningElement {
     @track lifetimeInterestSavings = 0;
     @track totalEscrowMonthly = 0;
 
+    @api showTotalEscrow = false;
+    @api showTotalEarlyPayments = false;
+    @api showTotalPayments = false;
+    @api showTotalInterestPaid = false;
+    
     connectedCallback() {    
         // subscribe to loanSummaryChange event
         registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);

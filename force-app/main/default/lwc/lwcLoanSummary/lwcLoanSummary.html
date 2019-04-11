@@ -43,18 +43,7 @@
                         value={savedOffOrginalLoan}
                     ></lightning-formatted-number>
                 </lightning-layout-item>
-<!--
-                <lightning-layout-item padding="around-small" size="6">
-                    Total early payments
-                </lightning-layout-item>
-                <lightning-layout-item padding="around-small" size="6">
-                    <lightning-formatted-number
-                        format-style="currency"
-                        currency-code="USD"
-                        value={totalEarlyPayments}
-                    ></lightning-formatted-number>
-                </lightning-layout-item>
-
+            <!--
                 <lightning-layout-item padding="around-small" size="6">
                     Regular Principal
                 </lightning-layout-item>
@@ -65,7 +54,21 @@
                         value={regularPrincipal}
                     ></lightning-formatted-number>
                 </lightning-layout-item>
-
+            -->
+            <!-- START Condtional Fields Display -->
+            <template if:true={showTotalEarlyPayments}>
+                <lightning-layout-item padding="around-small" size="6">
+                    Total early payments
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={totalEarlyPayments}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+            </template>    
+            <template if:true={showTotalInterestPaid}>
                 <lightning-layout-item padding="around-small" size="6">
                     Total interest Paid
                 </lightning-layout-item>
@@ -76,7 +79,8 @@
                         value={totalInterestPaid}
                     ></lightning-formatted-number>
                 </lightning-layout-item>
-
+            </template>
+            <template if:true={showTotalPayments}>    
                 <lightning-layout-item padding="around-small" size="6">
                     Total Payments
                 </lightning-layout-item>
@@ -87,18 +91,20 @@
                         value={totalPayments}
                     ></lightning-formatted-number>
                 </lightning-layout-item>
-            -->
-
-            <lightning-layout-item padding="around-small" size="6">
-                Total Escrows (per month)
-            </lightning-layout-item>
-            <lightning-layout-item padding="around-small" size="6">
-                <lightning-formatted-number
-                    format-style="currency"
-                    currency-code="USD"
-                    value={totalEscrowMonthly}
-                ></lightning-formatted-number>
-            </lightning-layout-item>
+            </template>
+            <template if:true={showTotalEscrow}>
+                <lightning-layout-item padding="around-small" size="6">
+                    Total Escrows (per month)
+                </lightning-layout-item>
+                <lightning-layout-item padding="around-small" size="6">
+                    <lightning-formatted-number
+                        format-style="currency"
+                        currency-code="USD"
+                        value={totalEscrowMonthly}
+                    ></lightning-formatted-number>
+                </lightning-layout-item>
+            </template>
+            <!-- END Condtional Fields Display -->
 
                 <lightning-layout-item padding="around-small" size="6">
                     Lifetime Interest Savings

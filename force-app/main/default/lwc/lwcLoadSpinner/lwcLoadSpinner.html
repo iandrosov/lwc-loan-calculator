@@ -1,0 +1,20 @@
+<template>
+        <div class="container">
+            <lightning-layout vertical-align="center">
+
+                <lightning-layout-item>
+
+                    <div class="spinnerHolder">
+                            <template if:false={loaded}>
+                                Put loaded content here
+                            </template>
+                            <template if:true={loaded}>
+                                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                            </template>
+                    </div>
+        
+                </lightning-layout-item>
+
+            </lightning-layout>
+        </div>
+</template>

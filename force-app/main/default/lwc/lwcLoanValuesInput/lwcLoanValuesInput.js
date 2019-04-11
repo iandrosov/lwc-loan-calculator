@@ -1,11 +1,12 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
-import { fireEvent } from 'c/pubsub';
+import { registerListener, unregisterAllListeners, fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
     @wire(CurrentPageReference) pageRef;
 
+    @track loaded = false;
     @track principal = 292000.00;
     @track loanTermMonth = 360; // default to 30 year term number
     @track term = 30;
@@ -112,6 +113,10 @@ export default class LwcLoanValuesInput extends LightningElement {
         this.homeownersInsurance = event.target.value;
     }
 
+    handleClick() {
+        this.loaded = !this.loaded;
+    }
+
     calculateMonthlyPayment() {
         var calculateResultEvent;
         var data;
@@ -167,6 +172,23 @@ export default class LwcLoanValuesInput extends LightningElement {
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
         // Publish event with Amortization tabel data for display
         fireEvent(this.pageRef, 'loanAmortizationChange', data.dataResult);
+        
+        // publish event to Start
+        //fireEvent(this.pageRef, 'loanCalculator', calculateResultEvent);
 
+    }
+
+    connectedCallback() {    
+        // subscribe to loanSummaryChange event
+        registerListener('loanStopSpinner', this.handleStopSpinner, this);
+    }
+
+    disconnectedCallback() {
+        // unsubscribe from loanSummaryChange event
+        unregisterAllListeners(this);
+    }
+
+    handleStopSpinner() {
+        this.loaded = !this.loaded;
     }
 }
