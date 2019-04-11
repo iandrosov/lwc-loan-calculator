@@ -1,7 +1,7 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
-import { registerListener, unregisterAllListeners, fireEvent } from 'c/pubsub';
+import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
     @wire(CurrentPageReference) pageRef;
@@ -17,8 +17,8 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track fhaMI = 150;
     @track additionalPrincipal = 500.0;
     @track paymentHOA = 0.0;
-    @track propertyTax = 890.0;
-    @track homeownersInsurance = 1200.0;
+    @track propertyTax = 8678.0;
+    @track homeownersInsurance = 390.0;
     @track savedOffOrginalLoan = 0.0;
     @track regularPrincipal = 0.0;
     @track includeValue = [];
@@ -173,22 +173,6 @@ export default class LwcLoanValuesInput extends LightningElement {
         // Publish event with Amortization tabel data for display
         fireEvent(this.pageRef, 'loanAmortizationChange', data.dataResult);
         
-        // publish event to Start
-        //fireEvent(this.pageRef, 'loanCalculator', calculateResultEvent);
-
     }
 
-    connectedCallback() {    
-        // subscribe to loanSummaryChange event
-        registerListener('loanStopSpinner', this.handleStopSpinner, this);
-    }
-
-    disconnectedCallback() {
-        // unsubscribe from loanSummaryChange event
-        unregisterAllListeners(this);
-    }
-
-    handleStopSpinner() {
-        this.loaded = !this.loaded;
-    }
 }

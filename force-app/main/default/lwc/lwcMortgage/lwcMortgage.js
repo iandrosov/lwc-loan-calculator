@@ -129,51 +129,50 @@ const calculateAmortizationTable = (result) => {
     var totalEarlyPayments = 0.0;
     var totalPayments = 0.0;
     var interestSavings = 0.0;
-    console.log('## Start amortization');
+    var additionalPrincipal = 0.0;
+
     if (result){
         testDate = result.repaymentStartDate;
         monthLoanBalance = result.loanAmount;
         displayLoanBalance = result.loanAmount;
-        totalPayment = result.monthlyPayment + result.additionalPrincipal;
+        additionalPrincipal = result.additionalPrincipal;
+        totalPayment = result.monthlyPayment + additionalPrincipal;
         propertyTax = result.propertyTax / result.paymentPerYear;
         homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
-
-        /** -- Print all property values for debugging 
-         *     var key;
-    var propValue;
-
-        for (key in result) {
-            if (Object.prototype.hasOwnProperty.call(result, key)) {
-                propValue = result[key];
-                console.log(key +' = '+propValue);
-            }
-        }
-        console.log('## Start FOR LOOP');
-        --*/
+        // Cycle on amortization recods build the table data and do row calculations
         for (count = 0; count < result.loanTermMonth; count++ ) {
             if (count > 0){
                 testDate = addMonthDate(result.repaymentStartDate, count);
             } 
             // Loan balance to display
             displayLoanBalance = monthLoanBalance;
+
             // Calulations
-            if (result.additionalPrincipal){
-                totalEarlyPayments += result.additionalPrincipal;
-            }
             monthInterest = calculateMonthlyInterest(monthLoanBalance,result.rateValue,result.paymentPerYear);
             cumulativeInterest += monthInterest;
+
             monthPrincipal = totalPayment - monthInterest;
             if (monthLoanBalance > monthPrincipal){
                 monthEndBalance = calculateMonthlyEndBalance(monthLoanBalance, monthPrincipal );
                 monthLoanBalance = monthLoanBalance - monthPrincipal;
             }else{
                 monthEndBalance = 0.0;
+                totalPayment = monthLoanBalance;
+                // Adjust final Principal value for 0 balance last payment
+                monthPrincipal = totalPayment - monthInterest;
+                // Derive additional principal final payment may be less
+                additionalPrincipal = (monthLoanBalance - result.monthlyPayment) + monthInterest;
             }
-                let o = {id: count + 1,
+            // Calulations
+            if (result.additionalPrincipal){
+                totalEarlyPayments += additionalPrincipal;
+            }
+
+            let o = {id: count + 1,
                               pmtdate: testDate,
                               beginbalance: displayLoanBalance, 
                               schedulepmt: result.monthlyPayment, 
-                              principalapplied: result.additionalPrincipal, 
+                              principalapplied: additionalPrincipal, 
                               propertytax: propertyTax, 
                               homeinsurance: homeownersInsurance, 
                               totalpmt: totalPayment, 
@@ -189,6 +188,8 @@ const calculateAmortizationTable = (result) => {
                 // Stop Loop if Balance = 0 Pay off
                 if (monthEndBalance === 0){
                     count = result.loanTermMonth+1;
+                    // Adjust total payments with final remainbder interest
+                    totalPayments += monthInterest;
                 }                    
         }
         // calculate savings
