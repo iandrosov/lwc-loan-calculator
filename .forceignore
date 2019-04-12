@@ -16,3 +16,12 @@ AppSwitcher.appMenu
 
 force-app/main/default/profiles/Admin.profile
 force-app/main/default/profiles/Admin.profile-meta.xml
+
+# New addition
+force-app/main/default/applications/standard__LightningBolt.app-meta.xml
+force-app/main/default/profiles/Custom%3A Marketing Profile.profile-meta.xml
+force-app/main/default/profiles/Custom%3A Sales Profile.profile-meta.xml
+force-app/main/default/profiles/Custom%3A Support Profile.profile-meta.xml
+force-app/main/default/appMenus/Salesforce1.appMenu-meta.xml
+force-app/main/default/profilePasswordPolicies/PT1_profilePasswordPolicy1555000189622.profilePasswordPolicy-meta.xml
+force-app/main/default/profileSessionSettings/PT1_profileSessionSetting1555000189729.profileSessionSetting-meta.xml
