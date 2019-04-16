@@ -9,6 +9,18 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <componentInstances>
+            <componentInstanceProperties>
+                <name>showAdditionalPrincipal</name>
+                <value>true</value>
+            </componentInstanceProperties>
+            <componentInstanceProperties>
+                <name>showHOADues</name>
+                <value>true</value>
+            </componentInstanceProperties>
+            <componentInstanceProperties>
+                <name>showPaymentsPerYear</name>
+                <value>true</value>
+            </componentInstanceProperties>
             <componentName>lwcLoanValuesInput</componentName>
         </componentInstances>
         <name>region2</name>
@@ -16,6 +28,22 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <componentInstances>
+            <componentInstanceProperties>
+                <name>showTotalEarlyPayments</name>
+                <value>true</value>
+            </componentInstanceProperties>
+            <componentInstanceProperties>
+                <name>showTotalEscrow</name>
+                <value>true</value>
+            </componentInstanceProperties>
+            <componentInstanceProperties>
+                <name>showTotalInterestPaid</name>
+                <value>true</value>
+            </componentInstanceProperties>
+            <componentInstanceProperties>
+                <name>showTotalPayments</name>
+                <value>true</value>
+            </componentInstanceProperties>
             <componentName>lwcLoanSummary</componentName>
         </componentInstances>
         <name>region3</name>

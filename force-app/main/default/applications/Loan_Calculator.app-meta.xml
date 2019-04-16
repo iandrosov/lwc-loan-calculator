@@ -11,6 +11,7 @@
     <label>Loan Calculator</label>
     <navType>Standard</navType>
     <tabs>Loan_Calculator_Page</tabs>
+    <tabs>Test_Layout</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>Loan_Calculator_UtilityBar</utilityBar>
 </CustomApplication>
