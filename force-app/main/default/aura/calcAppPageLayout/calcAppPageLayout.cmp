@@ -6,14 +6,14 @@
         
     <div class="c-container">
             <lightning:layout multipleRows="true">
-                <lightning:layoutItem size="6" padding="around-small">                                      
+                <lightning:layoutItem size="6" flexibility="auto" padding="around-small">                                      
                     {!v.left}
                 </lightning:layoutItem>
-                <lightning:layoutItem size="6" padding="around-small">
+                <lightning:layoutItem size="6" flexibility="auto" padding="around-small">
                                       
                     {!v.right}
                 </lightning:layoutItem>
-                <lightning:layoutItem size="12" padding="around-small">
+                <lightning:layoutItem size="12" flexibility="auto" padding="around-small">
                                       
                     {!v.footer}
                 </lightning:layoutItem>
