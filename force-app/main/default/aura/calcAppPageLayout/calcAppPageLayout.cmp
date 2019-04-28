@@ -3,24 +3,20 @@
     <aura:attribute name="left" type="Aura.Component[]" />
     <aura:attribute name="right" type="Aura.Component[]" />
 	<aura:attribute name="footer" type="Aura.Component[]" />
-            
-    <div>
-        <lightning:layout>
-            <lightning:layoutItem flexibility="grow"
-                                  class="slds-m-right_small">
-                {!v.left}
-            </lightning:layoutItem>
-            <lightning:layoutItem flexibility="grow"
-                                  class="slds-m-left_small">
-                {!v.right}
-            </lightning:layoutItem>
-        </lightning:layout>
-        <lightning:layout>
-            <lightning:layoutItem flexibility="grow"
-                                  class="slds-m-center_small">
-                {!v.footer}
-            </lightning:layoutItem>
-        </lightning:layout>       
+        
+    <div class="c-container">
+            <lightning:layout multipleRows="true">
+                <lightning:layoutItem size="6" padding="around-small">                                      
+                    {!v.left}
+                </lightning:layoutItem>
+                <lightning:layoutItem size="6" padding="around-small">
+                                      
+                    {!v.right}
+                </lightning:layoutItem>
+                <lightning:layoutItem size="12" padding="around-small">
+                                      
+                    {!v.footer}
+                </lightning:layoutItem>
+            </lightning:layout>       
     </div>
-
 </aura:component>
