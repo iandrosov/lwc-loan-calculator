@@ -3,6 +3,7 @@
     <aura:attribute name="left" type="Aura.Component[]" />
     <aura:attribute name="right" type="Aura.Component[]" />
 	<aura:attribute name="footer" type="Aura.Component[]" />
+            
     <div>
         <lightning:layout>
             <lightning:layoutItem flexibility="grow"
@@ -19,8 +20,7 @@
                                   class="slds-m-center_small">
                 {!v.footer}
             </lightning:layoutItem>
-        </lightning:layout>
-        
+        </lightning:layout>       
     </div>
-    
+
 </aura:component>
