@@ -1,6 +1,6 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
+import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable, addMonthDate } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
@@ -23,6 +23,7 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track regularPrincipal = 0.0;
     @track includeValue = [];
 
+    @track testDate;
 
     // Read only values
     @track monthlyPayment = '';
@@ -168,6 +169,9 @@ export default class LwcLoanValuesInput extends LightningElement {
         calculateResultEvent.totalPayments = data.totalPayments;
         calculateResultEvent.lifetimeInterestSavings = data.interestSavings;
  
+        //this.testDate = addMonthDate(data.startDate, 0);
+        //this.testDate = addMonthDate(this.repaymentStartDate, 1);
+
         // publish event to other components to disp[lay results summary and escrow
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
         // Publish event with Amortization tabel data for display

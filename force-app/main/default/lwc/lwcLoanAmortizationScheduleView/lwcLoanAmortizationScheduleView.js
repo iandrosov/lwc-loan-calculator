@@ -5,7 +5,7 @@ import { CurrentPageReference } from 'lightning/navigation';
 
 const columns = [
     { label: 'PMT NO', fieldName: 'id' },
-    { label: 'PAYMENT DATE', fieldName: 'pmtdate', type: 'date' },
+    { label: 'PAYMENT DATE', fieldName: 'pmtdate', type: 'string' },
     { label: 'BEGINNING BALANCE', fieldName: 'beginbalance', type: 'currency' },
     { label: 'SCHEDULED PAYMENT', fieldName: 'schedulepmt', type: 'currency' },
     { label: 'ADDITIONAL PRINCIPAL APPLIED', fieldName: 'principalapplied', type: 'currency' },
