@@ -55,12 +55,22 @@ const calculateMonthlyInterest = (balance, rate, payments) => {
 const addMonthDate = (datestr, month ) => {
     var resultDate = new Date("2019-01-12");
     var newDate;
+    var val;
+    /*
     if (datestr && month) {
         newDate = new Date(datestr);
         resultDate = newDate;
         resultDate = resultDate.setMonth(newDate.getMonth() + month);
     }
-    return resultDate;
+    */
+   if (datestr && month) {
+       newDate = new Date(datestr);
+       resultDate = newDate;
+       resultDate = resultDate.setMonth(newDate.getMonth() + 1+month);
+       newDate = new Date(resultDate);
+       val = newDate.getUTCMonth()+"/"+newDate.getUTCDate()+"/"+newDate.getUTCFullYear();
+   }
+   return val;
 };
 
 // Monthly Ending balance calculation
@@ -141,9 +151,9 @@ const calculateAmortizationTable = (result) => {
         homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
         // Cycle on amortization recods build the table data and do row calculations
         for (count = 0; count < result.loanTermMonth; count++ ) {
-            if (count > 0){
-                testDate = addMonthDate(result.repaymentStartDate, count);
-            } 
+            //if (count > 0){
+                testDate = addMonthDate(result.repaymentStartDate, count+1);
+            //} 
             // Loan balance to display
             displayLoanBalance = monthLoanBalance;
 
@@ -202,6 +212,7 @@ const calculateAmortizationTable = (result) => {
             totalInterestPaid: cumulativeInterest,
             totalPayments: totalPayments,
             interestSavings: interestSavings,
+            startDate: result.repaymentStartDate,            
         };
     }
     return resultData;
