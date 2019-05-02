@@ -1,6 +1,5 @@
 import { LightningElement, track, wire } from 'lwc';
 import { registerListener, unregisterAllListeners } from 'c/pubsub';
-import { calculateMonthlyInterest, calculateMonthlyEndBalance, addMonthDate } from 'c/lwcMortgage';
 import { CurrentPageReference } from 'lightning/navigation';
 
 const columns = [

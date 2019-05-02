@@ -18,6 +18,8 @@ export default class LwcLoanSummary extends LightningElement {
     @track lifetimeInterestSavings = 0;
     @track totalEscrowMonthly = 0;
 
+    @track displayTest = '';
+
     @api showTotalEscrow = false;
     @api showTotalEarlyPayments = false;
     @api showTotalPayments = false;
@@ -37,7 +39,7 @@ export default class LwcLoanSummary extends LightningElement {
         if(result){
 
            this.eventAmount = result.monthlyPayment;
-           if(this.eventAmount > 0){
+           //if(this.eventAmount > 0){
               // Set sample values
                 this.paymentPerYear = result.loanTermMonth; // Total scheduled payments
                 this.actualNumberPayments = result.actualNumberPayments; //120;
@@ -48,7 +50,7 @@ export default class LwcLoanSummary extends LightningElement {
                 this.totalPayments = result.totalPayments; //382688.40;               
                 this.lifetimeInterestSavings = result.lifetimeInterestSavings; //74800.48;
                 this.totalEscrowMonthly = result.totalEscrowMonthly;
-           }
+           //}
 
         }
     }    

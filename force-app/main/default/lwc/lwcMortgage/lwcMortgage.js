@@ -54,23 +54,25 @@ const calculateMonthlyInterest = (balance, rate, payments) => {
 // Add number of given month to a date as a string
 const addMonthDate = (datestr, month ) => {
     var resultDate = new Date("2019-01-12");
-    var newDate;
+    var newDate = new Date(datestr);
+    var displayDate = new Date(datestr);
     var val;
-    /*
+    var displayMon;
     if (datestr && month) {
-        newDate = new Date(datestr);
-        resultDate = newDate;
-        resultDate = resultDate.setMonth(newDate.getMonth() + month);
-    }
-    */
-   if (datestr && month) {
        newDate = new Date(datestr);
-       resultDate = newDate;
-       resultDate = resultDate.setMonth(newDate.getMonth() + 1+month);
-       newDate = new Date(resultDate);
-       val = newDate.getUTCMonth()+"/"+newDate.getUTCDate()+"/"+newDate.getUTCFullYear();
-   }
-   return val;
+       if (month > 0){
+           resultDate = newDate;
+           resultDate = resultDate.setUTCMonth(newDate.getUTCMonth() + month);
+           displayDate = new Date(resultDate);
+       }else{
+        displayDate = new Date(datestr);
+       }
+    }
+
+    displayMon = displayDate.getUTCMonth()+1;
+    val = displayMon+"/"+displayDate.getUTCDate()+"/"+displayDate.getUTCFullYear();
+
+    return val;
 };
 
 // Monthly Ending balance calculation
@@ -146,13 +148,13 @@ const calculateAmortizationTable = (result) => {
         monthLoanBalance = result.loanAmount;
         displayLoanBalance = result.loanAmount;
         additionalPrincipal = result.additionalPrincipal;
-        totalPayment = result.monthlyPayment + additionalPrincipal;
+        totalPayment = result.monthlyPayment + result.additionalPrincipal;
         propertyTax = result.propertyTax / result.paymentPerYear;
         homeownersInsurance = result.homeownersInsurance / result.paymentPerYear;
         // Cycle on amortization recods build the table data and do row calculations
-        for (count = 0; count < result.loanTermMonth; count++ ) {
+        for (count = 0; count < result.loanTermMonth; count++) {
             //if (count > 0){
-                testDate = addMonthDate(result.repaymentStartDate, count+1);
+            testDate = addMonthDate(result.repaymentStartDate, count); // TEST count+1
             //} 
             // Loan balance to display
             displayLoanBalance = monthLoanBalance;
@@ -178,7 +180,7 @@ const calculateAmortizationTable = (result) => {
                 totalEarlyPayments += additionalPrincipal;
             }
 
-            let o = {id: count + 1,
+            let o = {id: count+1, // TEST +1
                               pmtdate: testDate,
                               beginbalance: displayLoanBalance, 
                               schedulepmt: result.monthlyPayment, 
@@ -193,18 +195,25 @@ const calculateAmortizationTable = (result) => {
                             };
 
                 data.push(o);
-                totalPayments += totalPayment;
-                actualNumberPayments = count + 1;
+                actualNumberPayments = count+1; // TEST +1
+                if(totalPayment){
+                   totalPayments += totalPayment;
+                }
                 // Stop Loop if Balance = 0 Pay off
                 if (monthEndBalance === 0){
                     count = result.loanTermMonth+1;
                     // Adjust total payments with final remainbder interest
-                    totalPayments += monthInterest;
+                    if(monthInterest){
+                       totalPayments += monthInterest;
+                    }
                 }                    
         }
         // calculate savings
         // (LoanPeriod*ScheduledPayment-LoanAmount) - (TotalPayments-LoanAmount)
         interestSavings = ((result.loanTermMonth * result.monthlyPayment) - result.loanAmount) - (totalPayments - result.loanAmount);
+        if( typeof interestSavings === 'undefined' || interestSavings === null ){
+            interestSavings = 0.0;
+        }
         resultData = {
             dataResult: data,
             actualNumberPayments: actualNumberPayments,

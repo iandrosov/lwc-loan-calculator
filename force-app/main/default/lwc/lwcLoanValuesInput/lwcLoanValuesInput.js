@@ -1,24 +1,24 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable, addMonthDate } from 'c/lwcMortgage';
+import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
     @wire(CurrentPageReference) pageRef;
 
     @track loaded = false;
-    @track principal = 292000.00;
-    @track loanTermMonth = 360; // default to 30 year term number
-    @track term = 30;
-    @track rate = 3.25;
+    @track principal = 0.0; //292000.00;
+    @track loanTermMonth = 0; //360; // default to 30 year term number
+    @track term = 0; //30;
+    @track rate = 0; //4.5; //3.25;
     @track paymentPerYear = 12;
-    @track repaymentStartDate = "2019-03-27";
+    @track repaymentStartDate = "2019-04-01";
     @track loanType = 'FHA';
     @track fhaMI = 150;
-    @track additionalPrincipal = 500.0;
+    @track additionalPrincipal = 0.0; //500.0;
     @track paymentHOA = 0.0;
-    @track propertyTax = 8678.0;
-    @track homeownersInsurance = 390.0;
+    @track propertyTax = 0.0; //8678.0;
+    @track homeownersInsurance = 0.0; //390.0;
     @track savedOffOrginalLoan = 0.0;
     @track regularPrincipal = 0.0;
     @track includeValue = [];
@@ -42,6 +42,10 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track discountFactor = 0.0;
     @track lifetimeInterestSavings = 0.0;
 
+    @track testTotalPayments = 0;
+    @track testLifeTimeInterest = 0;
+    @track testTotalEarlyPayment = 0;
+
     termOptions = getTermOptions();
     loanTypeOptions = getLoanTypeOptions();
 
@@ -63,12 +67,12 @@ export default class LwcLoanValuesInput extends LightningElement {
     }
 
     principalChange(event) {
-        this.principal = event.target.value;
+        this.principal = Number(event.target.value);
         this.totalLoanAmount = this.principal;
     }
 
     loanTermMonthChange(event){
-        this.loanTermMonth = event.target.value;
+        this.loanTermMonth = Number(event.target.value);
     }
 
     // Handle Loan Term change in Years on drop down list NOT USED
@@ -77,11 +81,11 @@ export default class LwcLoanValuesInput extends LightningElement {
     }
 
     rateChange(event) {
-        this.rate = event.target.value;
+        this.rate = Number(event.target.value);
     }
 
     paymentPerYearChange(event){
-        this.paymentPerYear = event.target.value;
+        this.paymentPerYear = Number(event.target.value);
     }
 
     repaymentStartDateChange(event){
@@ -99,19 +103,19 @@ export default class LwcLoanValuesInput extends LightningElement {
     }
 
     additionalPrincipalChange(event){
-        this.additionalPrincipal = event.target.value;
+        this.additionalPrincipal = Number(event.target.value);
     }
 
     paymentHOAChange(event){
-        this.paymentHOA = event.target.value;
+        this.paymentHOA = Number(event.target.value);
     }
 
     propertyTaxChange(event){
-        this.propertyTax = event.target.value;
+        this.propertyTax = Number(event.target.value);
     }
 
     homeownersInsuranceChange(event){
-        this.homeownersInsurance = event.target.value;
+        this.homeownersInsurance = Number(event.target.value);
     }
 
     handleClick() {
@@ -168,9 +172,6 @@ export default class LwcLoanValuesInput extends LightningElement {
         calculateResultEvent.totalInterestPaid = data.totalInterestPaid;
         calculateResultEvent.totalPayments = data.totalPayments;
         calculateResultEvent.lifetimeInterestSavings = data.interestSavings;
- 
-        //this.testDate = addMonthDate(data.startDate, 0);
-        //this.testDate = addMonthDate(this.repaymentStartDate, 1);
 
         // publish event to other components to disp[lay results summary and escrow
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
