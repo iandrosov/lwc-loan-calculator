@@ -176,6 +176,9 @@ const calculateAmortizationTable = (result) => {
                 additionalPrincipal = (monthLoanBalance - result.monthlyPayment) + monthInterest;
             }
             // Calulations
+            if (additionalPrincipal < 0){
+                additionalPrincipal = 0; 
+            }
             if (result.additionalPrincipal){
                 totalEarlyPayments += additionalPrincipal;
             }
