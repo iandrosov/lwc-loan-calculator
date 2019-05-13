@@ -1,6 +1,6 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
+import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, getTodayDate, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
@@ -12,7 +12,7 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track term = 0; //30;
     @track rate = 0; //4.5; //3.25;
     @track paymentPerYear = 12;
-    @track repaymentStartDate = "2019-04-01";
+    @track repaymentStartDate = getTodayDate(); //"2019-04-01";
     @track loanType = 'FHA';
     @track fhaMI = 150;
     @track additionalPrincipal = 0.0; //500.0;
@@ -125,7 +125,7 @@ export default class LwcLoanValuesInput extends LightningElement {
     calculateMonthlyPayment() {
         var calculateResultEvent;
         var data;
-
+        var totalMonthlyPayment = 0;
         var actualNumberPayments = 0;
         var totalEarlyPayments = 0.0;
         var totalInterestPaid = 0.0;            
@@ -142,7 +142,7 @@ export default class LwcLoanValuesInput extends LightningElement {
         this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
         this.monthlyPayment = calclatePIPayment(this.principal, this.discountFactor);
         this.totalEscrowMonthly = (this.propertyTax / this.paymentPerYear) + (this.homeownersInsurance / this.paymentPerYear);
- 
+        totalMonthlyPayment = this.monthlyPayment + this.totalEscrowMonthly;
         // assemble event data
         calculateResultEvent = {
             loanAmount: this.principal,
@@ -164,6 +164,7 @@ export default class LwcLoanValuesInput extends LightningElement {
             totalEarlyPayments: totalEarlyPayments,
             totalInterestPaid: totalInterestPaid,            
             totalPayments: totalPayments,
+            totalMonthlyPayment: totalMonthlyPayment,
         }; 
         
         data = calculateAmortizationTable(calculateResultEvent);

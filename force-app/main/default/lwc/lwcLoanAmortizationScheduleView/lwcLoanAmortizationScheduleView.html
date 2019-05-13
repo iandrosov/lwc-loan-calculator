@@ -8,6 +8,18 @@
         ></lightning-formatted-number>
         <p><lightning-formatted-date-time value={testDate}></lightning-formatted-date-time></p>
         <br />
+
+                    <lightning-datatable
+                        key-field="id"
+                        data={data}
+                        show-row-number-column
+                        row-number-offset={rowOffset}
+                        hide-checkbox-column
+                        columns={columns}
+                        min-column-width=20
+                        >
+                    </lightning-datatable>
+
     -->
 
         <lightning-accordion allow-multiple-sections-open
@@ -19,11 +31,11 @@
                     <lightning-datatable
                         key-field="id"
                         data={data}
+                        hide-checkbox-column
                         show-row-number-column
                         row-number-offset={rowOffset}
-                        hide-checkbox-column
                         columns={columns}
-                        min-column-width=20
+                        min-column-width=10
                         >
                     </lightning-datatable>
                 </div>

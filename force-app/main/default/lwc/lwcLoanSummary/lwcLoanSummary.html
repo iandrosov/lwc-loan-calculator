@@ -13,7 +13,33 @@
                         value={eventAmount}
                     ></lightning-formatted-number>
                 </lightning-layout-item>
+                
+                <template if:true={showTotalEscrow}>
+                    <lightning-layout-item padding="around-small" size="6">
+                        Total escrows (per month)
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="6">
+                        <lightning-formatted-number
+                            format-style="currency"
+                            currency-code="USD"
+                            value={totalEscrowMonthly}
+                        ></lightning-formatted-number>
+                    </lightning-layout-item>
+                </template>
 
+                <template if:true={showTotalMonthlyPayment}>
+                    <lightning-layout-item padding="around-small" size="6">
+                        Total monthly payment
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="6">
+                        <lightning-formatted-number
+                            format-style="currency"
+                            currency-code="USD"
+                            value={totalMonthlyPaymemt}
+                        ></lightning-formatted-number>
+                    </lightning-layout-item>
+                </template>
+                
                 <lightning-layout-item padding="around-small" size="6">
                     Scheduled number of payments
                 </lightning-layout-item>
@@ -89,18 +115,6 @@
                         format-style="currency"
                         currency-code="USD"
                         value={totalPayments}
-                    ></lightning-formatted-number>
-                </lightning-layout-item>
-            </template>
-            <template if:true={showTotalEscrow}>
-                <lightning-layout-item padding="around-small" size="6">
-                    Total Escrows (per month)
-                </lightning-layout-item>
-                <lightning-layout-item padding="around-small" size="6">
-                    <lightning-formatted-number
-                        format-style="currency"
-                        currency-code="USD"
-                        value={totalEscrowMonthly}
                     ></lightning-formatted-number>
                 </lightning-layout-item>
             </template>
