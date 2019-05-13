@@ -51,6 +51,12 @@ const calculateMonthlyInterest = (balance, rate, payments) => {
     return 0;
 };
 
+const getTodayDate = () => {
+    var displayDate = new Date();
+    var val = displayDate.getUTCFullYear() +"-"+(displayDate.getUTCMonth()+1)+"-"+displayDate.getUTCDate();
+    return val;
+};
+
 // Add number of given month to a date as a string
 const addMonthDate = (datestr, month ) => {
     var resultDate = new Date("2019-01-12");
@@ -257,4 +263,5 @@ export { getTermOptions,
     calculateMonthlyEndBalance,
     calculateAmortizationTable,
     addMonthDate,
+    getTodayDate,
     calculateDiscountFactor };

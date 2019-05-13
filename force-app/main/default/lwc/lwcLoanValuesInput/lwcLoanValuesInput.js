@@ -1,6 +1,6 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
-import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
+import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, getTodayDate, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
 
 export default class LwcLoanValuesInput extends LightningElement {
@@ -12,7 +12,7 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track term = 0; //30;
     @track rate = 0; //4.5; //3.25;
     @track paymentPerYear = 12;
-    @track repaymentStartDate = "2019-04-01";
+    @track repaymentStartDate = getTodayDate(); //"2019-04-01";
     @track loanType = 'FHA';
     @track fhaMI = 150;
     @track additionalPrincipal = 0.0; //500.0;

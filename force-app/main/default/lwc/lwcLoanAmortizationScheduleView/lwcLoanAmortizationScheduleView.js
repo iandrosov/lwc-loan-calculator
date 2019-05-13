@@ -3,21 +3,22 @@ import { registerListener, unregisterAllListeners } from 'c/pubsub';
 import { CurrentPageReference } from 'lightning/navigation';
 
 const columns = [
-    { label: 'PMT NO', fieldName: 'id' },
-    { label: 'PAYMENT DATE', fieldName: 'pmtdate', type: 'string', cellAttributes: { alignment: 'left' } },
-    { label: 'BEGINNING BALANCE', fieldName: 'beginbalance', type: 'currency' },
-    { label: 'SCHEDULED PAYMENT', fieldName: 'schedulepmt', type: 'currency' },
-    { label: 'ADDITIONAL PRINCIPAL APPLIED', fieldName: 'principalapplied', type: 'currency' },
-    { label: 'PROPERTY TAX', fieldName: 'propertytax', type: 'currency' },
-    { label: 'HOMEOWNERS INSURANCE', fieldName: 'homeinsurance', type: 'currency' },
-    { label: 'TOTAL PAYMENT', fieldName: 'totalpmt', type: 'currency' },
-    { label: 'PRINCIPAL', fieldName: 'principal', type: 'currency' },
-    { label: 'INTEREST', fieldName: 'interest', type: 'currency' },
-    { label: 'ENDING BALANCE', fieldName: 'endbalance', type: 'currency' },
-    { label: 'CUMULATIVE INTEREST', fieldName: 'cumulativeinterest', type: 'currency' },
+    //{ label: 'PMT NO', fieldName: 'id', cellAttributes: { alignment: 'center' } },
+
+    { label: 'PAYMENT DATE', fieldName: 'pmtdate', type: 'string', sortable: false, nitialWidth: 80, cellAttributes: { alignment: 'center' } },
+    { label: 'BEGINNING BALANCE', fieldName: 'beginbalance', type: 'currency', sortable: false, initialWidth: 180, cellAttributes: { alignment: 'center' } },
+    { label: 'SCHEDULED PAYMENT', fieldName: 'schedulepmt', type: 'currency', sortable: false, initialWidth: 180, cellAttributes: { alignment: 'center' } },
+    { label: 'ADDITIONAL PRINCIPAL APPLIED', fieldName: 'principalapplied', type: 'currency', initialWidth: 220, sortable: false, cellAttributes: { alignment: 'center' } },
+    { label: 'PROPERTY TAX', fieldName: 'propertytax', type: 'currency', sortable: false, nitialWidth: 80, cellAttributes: { alignment: 'center' } },
+    { label: 'HOMEOWNERS INSURANCE', fieldName: 'homeinsurance', type: 'currency', sortable: false, cellAttributes: { alignment: 'center' } },
+    { label: 'TOTAL PAYMENT', fieldName: 'totalpmt', type: 'currency', sortable: false, nitialWidth: 90, cellAttributes: { alignment: 'center' } },
+    { label: 'PRINCIPAL', fieldName: 'principal', type: 'currency', sortable: false, nitialWidth: 60, cellAttributes: { alignment: 'center' } },
+    { label: 'INTEREST', fieldName: 'interest', type: 'currency', sortable: false, nitialWidth: 60, cellAttributes: { alignment: 'center' } },
+    { label: 'ENDING BALANCE', fieldName: 'endbalance', type: 'currency', sortable: false, nitialWidth: 150, cellAttributes: { alignment: 'center' } },
+    { label: 'CUMULATIVE INTEREST', fieldName: 'cumulativeinterest', type: 'currency', sortable: false, nitialWidth: 180, cellAttributes: { alignment: 'center' } },
 
 ];
-
+/* -- SAMPLE data for demo only not used
 const sample_data = [
     {id: 1, pmtdate: '3/27/19', beginbalance: 292000, schedulepmt: 1270.80, principalapplied: 562.00, propertytax: 723.17, homeinsurance: 32.50, totalpmt: 1832.80, principal: 1041.97, interest: 790.83, endbalance: 290958.03, cumulativeinterest: 790.83},
     {id: 2, pmtdate: '4/27/19', beginbalance: 290958, schedulepmt: 1270.80, principalapplied: 562.00, propertytax: 723.17, homeinsurance: 32.50, totalpmt: 1832.80,  principal: 1044.79, interest: 790.83, endbalance: 289913.84, cumulativeinterest: 1578.84},
@@ -39,7 +40,7 @@ const sample_data = [
     {id: 18, pmtdate: '8/27/20', beginbalance: 273948, schedulepmt: 1270.80, principalapplied: 562.00, propertytax: 723.17, homeinsurance: 32.50, totalpmt: 1832.80,  principal: 1067.64, interest: 790.83, endbalance: 290958.03, cumulativeinterest: 790.83},
 
 ];
-
+**/
 export default class LwcLoanAmortizationScheduleView extends LightningElement {
     @wire(CurrentPageReference) pageRef;
     @track data = []; // = sample_data;
