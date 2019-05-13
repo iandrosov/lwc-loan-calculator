@@ -17,14 +17,15 @@ export default class LwcLoanSummary extends LightningElement {
     @track totalPayments = 0;
     @track lifetimeInterestSavings = 0;
     @track totalEscrowMonthly = 0;
-
+    @track totalMonthlyPaymemt = 0;
     @track displayTest = '';
 
     @api showTotalEscrow = false;
     @api showTotalEarlyPayments = false;
     @api showTotalPayments = false;
     @api showTotalInterestPaid = false;
-    
+    @api showTotalMonthlyPayment = false;
+
     connectedCallback() {    
         // subscribe to loanSummaryChange event
         registerListener('loanSummaryChange', this.handleLoanSummaryChange, this);
@@ -45,11 +46,11 @@ export default class LwcLoanSummary extends LightningElement {
                 this.actualNumberPayments = result.actualNumberPayments; //120;
                 this.savedOffOrginalLoan = (result.loanTermMonth - this.actualNumberPayments) / result.paymentPerYear;
                 this.totalEarlyPayments = result.totalEarlyPayments; //117086.72;
-                this.regularPrincipal = 174913.28;
                 this.totalInterestPaid = result.totalInterestPaid; //90688.40;
                 this.totalPayments = result.totalPayments; //382688.40;               
                 this.lifetimeInterestSavings = result.lifetimeInterestSavings; //74800.48;
                 this.totalEscrowMonthly = result.totalEscrowMonthly;
+                this.totalMonthlyPaymemt = result.totalMonthlyPayment;
            //}
 
         }

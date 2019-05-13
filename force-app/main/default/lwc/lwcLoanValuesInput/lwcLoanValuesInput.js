@@ -125,7 +125,7 @@ export default class LwcLoanValuesInput extends LightningElement {
     calculateMonthlyPayment() {
         var calculateResultEvent;
         var data;
-
+        var totalMonthlyPayment = 0;
         var actualNumberPayments = 0;
         var totalEarlyPayments = 0.0;
         var totalInterestPaid = 0.0;            
@@ -142,7 +142,7 @@ export default class LwcLoanValuesInput extends LightningElement {
         this.discountFactor = calculateDiscountFactor(this.loanTermMonth,this.periodicInterest);
         this.monthlyPayment = calclatePIPayment(this.principal, this.discountFactor);
         this.totalEscrowMonthly = (this.propertyTax / this.paymentPerYear) + (this.homeownersInsurance / this.paymentPerYear);
- 
+        totalMonthlyPayment = this.monthlyPayment + this.totalEscrowMonthly;
         // assemble event data
         calculateResultEvent = {
             loanAmount: this.principal,
@@ -164,6 +164,7 @@ export default class LwcLoanValuesInput extends LightningElement {
             totalEarlyPayments: totalEarlyPayments,
             totalInterestPaid: totalInterestPaid,            
             totalPayments: totalPayments,
+            totalMonthlyPayment: totalMonthlyPayment,
         }; 
         
         data = calculateAmortizationTable(calculateResultEvent);
