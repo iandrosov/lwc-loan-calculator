@@ -3,10 +3,10 @@ import { registerListener, unregisterAllListeners } from 'c/pubsub';
 import { CurrentPageReference } from 'lightning/navigation';
 
 let columns = [
-    { label: 'Pymt No', fieldName: 'id', cellAttributes: { alignment: 'center' } },
-    { label: 'Pymt Date', fieldName: 'pmtdate', type: 'string', sortable: false, nitialWidth: 80, cellAttributes: { alignment: 'center' } },
-    { label: 'Begin Balance', fieldName: 'beginbalance', type: 'currency', sortable: false, initialWidth: 180, cellAttributes: { alignment: 'center' } },
-    { label: 'Scheduled Pymt', fieldName: 'schedulepmt', type: 'currency', sortable: false, initialWidth: 180, cellAttributes: { alignment: 'center' } },
+    { label: 'Pymt No', fieldName: 'id', type: 'number', cellAttributes: { alignment: 'center' } },
+    { label: 'Pymt Date', fieldName: 'pmtdate', type: 'string', sortable: false, initialWidth: 100, cellAttributes: { alignment: 'center' } },
+    { label: 'Begin Balance', fieldName: 'beginbalance', type: 'currency', sortable: false, initialWidth: 150, cellAttributes: { alignment: 'center' } },
+    { label: 'Scheduled Pymt', fieldName: 'schedulepmt', type: 'currency', sortable: false, initialWidth: 150, cellAttributes: { alignment: 'center' } },
     { label: 'Add. Principal Applied', fieldName: 'principalapplied', type: 'currency', initialWidth: 220, sortable: false, cellAttributes: { alignment: 'center' } },
     { label: 'Property Tax', fieldName: 'propertytax', type: 'currency', sortable: false, nitialWidth: 80, cellAttributes: { alignment: 'center' } },
     { label: 'HOI', fieldName: 'homeinsurance', type: 'currency', sortable: false, cellAttributes: { alignment: 'center' } },
