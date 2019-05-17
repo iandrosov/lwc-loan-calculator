@@ -80,9 +80,10 @@ const addMonthDate = (datestr, month ) => {
 
     return val;
 };
-
 // Monthly Ending balance calculation
 // IF([@[SCHEDULED PAYMENT]]+[@[ADDITIONAL PRINCIPAL APPLIED]]<=[@[BEGINNING BALANCE]],[@[BEGINNING BALANCE]]-[@PRINCIPAL],0),"")
+// @param {number} balance - loan balance value.
+// @param {number} proncipal - loan pronicipal value.
 const calculateMonthlyEndBalance = (balance, principal ) => {
     if (balance &&  principal > 0) {
         const monthlyEndBalance = balance - principal;
@@ -100,7 +101,7 @@ const calclatePIPayment = (principal, discount) => {
     return 0;
 };
 
-// Freedom standard Discount Factor formula implementation
+// Standard Discount Factor formula implementation
 // [(1 + i) ^n] - 1} / [i(1 + i)^n]
 const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
     if(numberOfPayments && periodicRate > 0){
@@ -127,6 +128,7 @@ const calculatePeriodicInterest = (rate, payments) => {
 };
 
 // Build Loan period amortization table
+// @param {object} result - JSON Object passed by published event with Input values.
 const calculateAmortizationTable = (result) => {
     var count = 0;  
     var propertyTax = 0.0;

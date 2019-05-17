@@ -1,8 +1,25 @@
-import { LightningElement, track, wire } from 'lwc';
+import { LightningElement, track, api, wire } from 'lwc';
 import { registerListener, unregisterAllListeners } from 'c/pubsub';
 import { CurrentPageReference } from 'lightning/navigation';
 
-const columns = [
+let columns = [
+    { label: 'Pymt No', fieldName: 'id', cellAttributes: { alignment: 'center' } },
+    { label: 'Pymt Date', fieldName: 'pmtdate', type: 'string', sortable: false, nitialWidth: 80, cellAttributes: { alignment: 'center' } },
+    { label: 'Begin Balance', fieldName: 'beginbalance', type: 'currency', sortable: false, initialWidth: 180, cellAttributes: { alignment: 'center' } },
+    { label: 'Scheduled Pymt', fieldName: 'schedulepmt', type: 'currency', sortable: false, initialWidth: 180, cellAttributes: { alignment: 'center' } },
+    { label: 'Add. Principal Applied', fieldName: 'principalapplied', type: 'currency', initialWidth: 220, sortable: false, cellAttributes: { alignment: 'center' } },
+    { label: 'Property Tax', fieldName: 'propertytax', type: 'currency', sortable: false, nitialWidth: 80, cellAttributes: { alignment: 'center' } },
+    { label: 'HOI', fieldName: 'homeinsurance', type: 'currency', sortable: false, cellAttributes: { alignment: 'center' } },
+    { label: 'Total Pymt', fieldName: 'totalpmt', type: 'currency', sortable: false, nitialWidth: 90, cellAttributes: { alignment: 'center' } },
+    { label: 'Principal', fieldName: 'principal', type: 'currency', sortable: false, nitialWidth: 60, cellAttributes: { alignment: 'center' } },
+    { label: 'Interest', fieldName: 'interest', type: 'currency', sortable: false, nitialWidth: 60, cellAttributes: { alignment: 'center' } },
+    { label: 'End Balance', fieldName: 'endbalance', type: 'currency', sortable: false, nitialWidth: 150, cellAttributes: { alignment: 'center' } },
+    { label: 'Total Int', fieldName: 'cumulativeinterest', type: 'currency', sortable: false, nitialWidth: 180, cellAttributes: { alignment: 'center' } },
+
+];
+/* -- SAMPLE data for demo only not used
+
+let columns = [
     //{ label: 'PMT NO', fieldName: 'id', cellAttributes: { alignment: 'center' } },
 
     { label: 'PAYMENT DATE', fieldName: 'pmtdate', type: 'string', sortable: false, nitialWidth: 80, cellAttributes: { alignment: 'center' } },
@@ -18,7 +35,7 @@ const columns = [
     { label: 'CUMULATIVE INTEREST', fieldName: 'cumulativeinterest', type: 'currency', sortable: false, nitialWidth: 180, cellAttributes: { alignment: 'center' } },
 
 ];
-/* -- SAMPLE data for demo only not used
+
 const sample_data = [
     {id: 1, pmtdate: '3/27/19', beginbalance: 292000, schedulepmt: 1270.80, principalapplied: 562.00, propertytax: 723.17, homeinsurance: 32.50, totalpmt: 1832.80, principal: 1041.97, interest: 790.83, endbalance: 290958.03, cumulativeinterest: 790.83},
     {id: 2, pmtdate: '4/27/19', beginbalance: 290958, schedulepmt: 1270.80, principalapplied: 562.00, propertytax: 723.17, homeinsurance: 32.50, totalpmt: 1832.80,  principal: 1044.79, interest: 790.83, endbalance: 289913.84, cumulativeinterest: 1578.84},
@@ -44,7 +61,6 @@ const sample_data = [
 export default class LwcLoanAmortizationScheduleView extends LightningElement {
     @wire(CurrentPageReference) pageRef;
     @track data = []; // = sample_data;
-    @track columns = columns;
     @track rowOffset = 0;
     @track tableLoadingState = true;
 
@@ -53,6 +69,21 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
 
     @track testValue = 0;
     @track testDate;
+
+    // Set default values for table headers to variables
+    @api pmtNumber = 'PMT NO';
+    @api pmtDate = 'Pymt Date';
+    @api beginBalance = 'Begin Balance';
+
+
+    @track columns = columns;
+
+    // constructor
+    LwcLoanAmortizationScheduleView(){
+        this.columns[0].label = this.pmtDate;
+        this.columns[1].label = this.beginBalance;
+    
+    }
 
     handleSectionToggle(event) {
         const openSections = event.detail.openSections;
@@ -74,7 +105,7 @@ export default class LwcLoanAmortizationScheduleView extends LightningElement {
         // unsubscribe from loanSummaryChange event
         unregisterAllListeners(this);
     }
-
+    // Event on change of calculation
     handleLoanAmortizationChange(result) {
         this.data = new Array();
         if(result){
