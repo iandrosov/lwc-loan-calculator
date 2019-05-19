@@ -1,27 +1,5 @@
 <template>
     <lightning-card title="Loan Amortization Table" icon-name="custom:custom16">
-    <!--
-        <p>Periodic Interest</p>
-        <lightning-formatted-number
-            format-style="decimal"
-            value={testValue}
-        ></lightning-formatted-number>
-        <p><lightning-formatted-date-time value={testDate}></lightning-formatted-date-time></p>
-        <br />
-
-                    <lightning-datatable
-                        key-field="id"
-                        data={data}
-                        show-row-number-column
-                        row-number-offset={rowOffset}
-                        hide-checkbox-column
-                        columns={columns}
-                        min-column-width=20
-                        >
-                    </lightning-datatable>
-
-    -->
-
         <lightning-accordion allow-multiple-sections-open
                          onsectiontoggle={handleSectionToggle}
                          active-section-name={activeSections}>

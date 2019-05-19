@@ -30,6 +30,9 @@ const calculateFHAMI = (loanTermMonth, fhaMI) => {
 };
 
 // Basic month payment claculation formula
+// @param {number} principal - loan pronicipal value.
+// @param (number) years - period of loan yars
+// @param (number) rate - interets rate
 const calculateMonthlyPayment = (principal, years, rate) => {
     if (principal && years && rate && rate > 0) {
         const monthlyRate = rate / 100 / 12;
@@ -43,6 +46,9 @@ const calculateMonthlyPayment = (principal, years, rate) => {
 
 // Amount of interest paied on each monthly payment
 // BEGIN BALANCE * (interestRate/Paymentperyear)
+// @param (number) balance - loan balance remaining
+// @param (number) rate - interets rate
+// @param {number} payments - payment value 
 const calculateMonthlyInterest = (balance, rate, payments) => {
     if (balance && rate && payments > 0) {
         const monthlyInterest = balance * (rate / payments);
@@ -50,7 +56,7 @@ const calculateMonthlyInterest = (balance, rate, payments) => {
     }
     return 0;
 };
-
+// Retun todays date in a string format YYY-MM-DD
 const getTodayDate = () => {
     var displayDate = new Date();
     var val = displayDate.getUTCFullYear() +"-"+(displayDate.getUTCMonth()+1)+"-"+displayDate.getUTCDate();
@@ -83,7 +89,7 @@ const addMonthDate = (datestr, month ) => {
 // Monthly Ending balance calculation
 // IF([@[SCHEDULED PAYMENT]]+[@[ADDITIONAL PRINCIPAL APPLIED]]<=[@[BEGINNING BALANCE]],[@[BEGINNING BALANCE]]-[@PRINCIPAL],0),"")
 // @param {number} balance - loan balance value.
-// @param {number} proncipal - loan pronicipal value.
+// @param {number} principal - loan pronicipal value.
 const calculateMonthlyEndBalance = (balance, principal ) => {
     if (balance &&  principal > 0) {
         const monthlyEndBalance = balance - principal;
@@ -93,6 +99,8 @@ const calculateMonthlyEndBalance = (balance, principal ) => {
 };
 
 // Calculate monthly payment based on discount factor
+// @param (number) principal - principal of loan over time
+// @param (number) discount - calculated discount rate
 const calclatePIPayment = (principal, discount) => {
     if(principal && discount > 0){
         const mpayment = principal / discount;
@@ -103,6 +111,8 @@ const calclatePIPayment = (principal, discount) => {
 
 // Standard Discount Factor formula implementation
 // [(1 + i) ^n] - 1} / [i(1 + i)^n]
+// @param (number) umberOfPayments - number of payment for duration of the loan can be over 30 years 360
+// @param (number) periodicRate - periodic interste rate 
 const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
     if(numberOfPayments && periodicRate > 0){
         const discountFactor = 
@@ -112,13 +122,17 @@ const calculateDiscountFactor = (numberOfPayments, periodicRate) => {
     return 0;
 };
 // IF(PaymentsPerYear=1,1,MATCH(0.01,End_Bal,-1)+1)),"")
+// @param {number} paymentPerYear - number of payments per year, typical default to 12
+// @param (number) endBalance - ending balance for each payment
 const calulateActualPaymentNumber = (paymentPerYear, endBalance) => {
     if (paymentPerYear === 1) {
         return 1;
     } 
     return endBalance-1;
 };
-
+// Calculate interest on payment per period
+// @param {number} rate - interest rate percent
+// @param {number} payments - payment value 
 const calculatePeriodicInterest = (rate, payments) => {
     if(rate && payments > 0){
        const periodicInterest = rate / 100 / payments;
