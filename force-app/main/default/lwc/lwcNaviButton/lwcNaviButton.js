@@ -1,5 +1,6 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, wire, api, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import { getRecord } from 'lightning/uiRecordApi';
 
 export default class LwcNaviButton extends NavigationMixin(LightningElement) {
 
@@ -17,6 +18,33 @@ export default class LwcNaviButton extends NavigationMixin(LightningElement) {
     @api actionName;         // Action to perform when clicked (default of "view" if recordId provided)
 
     @track url;
+    //@track record;
+    //@track error;
+
+    @wire(getRecord, { recordId: '$recordId', fields: ['Contact.Name','Contact.Email'] }) contact;
+    /*
+    wiredOpportunity({ error, data }) {
+        if (data) {
+            this.record = data;
+            this.error = undefined;
+        } else if (error) {
+            this.error = error;
+            this.record = undefined;
+        }
+    }
+    
+    get name() {
+         return this.contact.data.fields.Name.value;
+    }
+    get email() {
+        return this.contact.data.fields.Email.value;
+    }
+    */
+    get includeLoanAmountOptions() {
+        return [
+            { label: 'Include in Loan Amount', value: 'include' },
+        ];
+    }
 
     connectedCallback() {
 
@@ -26,7 +54,7 @@ export default class LwcNaviButton extends NavigationMixin(LightningElement) {
             if (!this.type) this.type = "standard__recordPage";
             if (!this.actionName) this.actionName = 'view';
         }
-        this.pageName = "/lightning/n/Test_Layout#record="+this.recordId+"&name=";
+        this.pageName = "/lightning/n/Test_Layout#record="+this.recordId;
         this.apiName = "Test_Layout";
         /*
         this.type = "standard__navItemPage";
