@@ -2,9 +2,12 @@ import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, getTodayDate, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
+//import getSingleOpportunity from '@salesforce/apex/OpportunityController.getSingleOpportunity';
+
 
 export default class LwcLoanValuesInput extends LightningElement {
     @wire(CurrentPageReference) pageRef;
+    //@wire(getSingleOpportunity) opportunity;
 
     @track loaded = false;
     @track principal = 0.0; //292000.00;
@@ -31,6 +34,8 @@ export default class LwcLoanValuesInput extends LightningElement {
     @track totalLoanAmount = '';
     @track totalEscrowMonthly = '';
 
+    @api recordId;
+    
     // Display flags controll options to show input fields
     @api showHOADues = false;
     @api showAdditionalPrincipal = false;
@@ -49,6 +54,13 @@ export default class LwcLoanValuesInput extends LightningElement {
     termOptions = getTermOptions();
     loanTypeOptions = getLoanTypeOptions();
 
+    @wire(CurrentPageReference)
+        setCurrentPageReference(currentPageReference) {
+        let queryString = currentPageReference.state;
+        //console.log('Query Information ' + JSON.stringify(queryString));
+        //console.log('Page Information ' + JSON.stringify(currentPageReference));
+        this.recordId = JSON.stringify(queryString);
+    }
     get includeLoanAmountOptions() {
         return [
             { label: 'Include in Loan Amount', value: 'include' },

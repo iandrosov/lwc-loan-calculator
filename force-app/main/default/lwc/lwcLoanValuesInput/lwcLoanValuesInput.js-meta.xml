@@ -12,6 +12,7 @@
             <property name="showAdditionalPrincipal" label="Show Additional Principal" type="Boolean" />
             <property name="showHOADues" label="Show HOA Dues" type="Boolean" />
             <property name="showPaymentsPerYear" label="Show Payments Made per Year" type="Boolean" />
+            <property name="recordId" label="Parameter" type="String" />
         </targetConfig>
     </targetConfigs>    
 </LightningComponentBundle>

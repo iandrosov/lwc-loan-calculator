@@ -24,6 +24,9 @@
             "c/lwcMortgage": [
                 "lwcMortgage/lwcMortgage.js"
             ],
+            "c/lwcNaviButton": [
+                "lwcNaviButton/lwcNaviButton.js"
+            ],
             "c/pubsub": [
                 "pubsub/pubsub.js"
             ]
