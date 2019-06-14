@@ -54,6 +54,13 @@ export default class LwcLoanValuesInput extends LightningElement {
     termOptions = getTermOptions();
     loanTypeOptions = getLoanTypeOptions();
 
+    @wire(CurrentPageReference)
+        setCurrentPageReference(currentPageReference) {
+        let queryString = currentPageReference.state;
+        //console.log('Query Information ' + JSON.stringify(queryString));
+        //console.log('Page Information ' + JSON.stringify(currentPageReference));
+        this.recordId = JSON.stringify(queryString);
+    }
     get includeLoanAmountOptions() {
         return [
             { label: 'Include in Loan Amount', value: 'include' },

@@ -3,8 +3,18 @@
     <apiVersion>45.0</apiVersion>
     <isExposed>true</isExposed>
     <targets>
-        <target>lightning__AppPage</target>
         <target>lightning__RecordPage</target>
-        <target>lightning__HomePage</target>
     </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="label" label="Label" type="String" />
+            <property name="title" label="Title" type="String" />
+            <objects>
+                <object>Lead</object>
+                <object>Opportunity</object>
+                <object>Contact</object>
+                <object>Account</object>
+            </objects>
+        </targetConfig>
+    </targetConfigs>    
 </LightningComponentBundle>

@@ -1,10 +1,19 @@
 <template>
 
     <!-- Neutral variant (default) -->
-    <lightning-button label="label" title="title" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+    <lightning-button label={label} title={title} onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
     <p>Record ID</p>
+
     <lightning-formatted-text
         value={recordId}
-    ></lightning-formatted-text>            
+    ></lightning-formatted-text>  
 
+    <lightning-record-view-form
+        object-api-name={objectApiName}
+        record-id={recordId}>
+
+        <lightning-output-field
+                    field-name="Name"
+        ></lightning-output-field>
+    </lightning-record-view-form>
 </template>

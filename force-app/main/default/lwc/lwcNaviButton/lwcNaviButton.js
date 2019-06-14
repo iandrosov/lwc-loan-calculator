@@ -1,13 +1,12 @@
 import { LightningElement, api, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
-//import getSingleOpportunity from '@salesforce/apex/OpportunityController.getSingleOpportunity';
 
 export default class LwcNaviButton extends NavigationMixin(LightningElement) {
 
-    //@wire(getSingleOpportunity) opportunity;
+    // Flexipage provides recordId and objectApiName
 
-    @api label; // Text to be displayed as the link
-    @api title; // Text to be displayed when hovering on the link (optional, will default to label)
+    @api label = "Mortgage Calculator"; // Text to be displayed as the link
+    @api title = "Mortgage Calculator"; // Text to be displayed when hovering on the link (optional, will default to label)
 
     @api type;               // PageReference Type (default of "standard__recordPage" if recordId provided) 
     @api recordId;           // Id of the record
@@ -27,8 +26,9 @@ export default class LwcNaviButton extends NavigationMixin(LightningElement) {
             if (!this.type) this.type = "standard__recordPage";
             if (!this.actionName) this.actionName = 'view';
         }
-        this.pageName = "/lightning/n/Loan_Calculator_Page";
-        this.apiName = "Loan_Calculator_Page";
+        this.pageName = "/lightning/n/Test_Layout#record="+this.recordId+"&name=";
+        this.apiName = "Test_Layout";
+        /*
         this.type = "standard__navItemPage";
         // Generate the page reference for NavigationMixin...
         this.navigationLinkRef = {
@@ -40,6 +40,15 @@ export default class LwcNaviButton extends NavigationMixin(LightningElement) {
                 //objectApiName: this.objectApiName,
                 //relationshipApiName: this.relationshipApiName,
                 //actionName: this.actionName
+            }
+        };
+        */
+        this.type = "standard__webPage";
+        // Generate the page reference for NavigationMixin...
+        this.navigationLinkRef = {
+            type: this.type,
+            attributes: {
+                url: this.pageName
             }
         };
 
