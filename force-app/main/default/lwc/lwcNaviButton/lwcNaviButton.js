@@ -1,5 +1,6 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, wire, api, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import { getRecord } from 'lightning/uiRecordApi';
 
 export default class LwcNaviButton extends NavigationMixin(LightningElement) {
 
@@ -12,11 +13,37 @@ export default class LwcNaviButton extends NavigationMixin(LightningElement) {
     @api recordId;           // Id of the record
     @api pageName;           // The name of the Page
     @api apiName;            // API Name of Page
-    @api objectApiName;      // Object type
+    @api objectApiName = 'Opportunity';      // Object type
     @api relationshipApiName // The API Name of Relationship to open
     @api actionName;         // Action to perform when clicked (default of "view" if recordId provided)
 
     @track url;
+    @track record;
+    @track error;
+
+    @wire(getRecord, { recordId: '$recordId', fields: ['Opportunity.Amount','Opportunity.Stage'] })
+    wiredOpportunity({ error, data }) {
+        if (data) {
+            this.record = data;
+            this.error = undefined;
+        } else if (error) {
+            this.error = error;
+            this.record = undefined;
+        }
+    }
+    
+    get amount() {
+         return "200";//this.record.fields.Amount.value;
+    }
+    get stage() {
+        return this.record.fields.Stage.value;
+    }
+    
+    get includeLoanAmountOptions() {
+        return [
+            { label: 'Include in Loan Amount', value: 'include' },
+        ];
+    }
 
     connectedCallback() {
 
@@ -26,7 +53,7 @@ export default class LwcNaviButton extends NavigationMixin(LightningElement) {
             if (!this.type) this.type = "standard__recordPage";
             if (!this.actionName) this.actionName = 'view';
         }
-        this.pageName = "/lightning/n/Test_Layout#record="+this.recordId+"&name=";
+        this.pageName = "/lightning/n/Test_Layout#record="+this.recordId+"&amount=250000";
         this.apiName = "Test_Layout";
         /*
         this.type = "standard__navItemPage";

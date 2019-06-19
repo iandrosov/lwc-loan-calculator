@@ -10,10 +10,7 @@
             <property name="label" label="Label" type="String" />
             <property name="title" label="Title" type="String" />
             <objects>
-                <object>Lead</object>
                 <object>Opportunity</object>
-                <object>Contact</object>
-                <object>Account</object>
             </objects>
         </targetConfig>
     </targetConfigs>    
