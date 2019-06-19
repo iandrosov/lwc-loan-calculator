@@ -59,7 +59,8 @@ export default class LwcLoanValuesInput extends LightningElement {
         let queryString = currentPageReference.state;
         //console.log('Query Information ' + JSON.stringify(queryString));
         //console.log('Page Information ' + JSON.stringify(currentPageReference));
-        this.recordId = JSON.stringify(queryString);
+        this.recordId = JSON.stringify(queryString.fragment);
+        this.principal = 230000.00;
     }
 
 

@@ -7,23 +7,19 @@
     <lightning-formatted-text
         value={recordId}
     ></lightning-formatted-text>  
+    <lightning-formatted-text
+        value={amount}
+    ></lightning-formatted-text>  
+    
 
+<!--
     <lightning-record-view-form
         object-api-name={objectApiName}
         record-id={recordId}>
 
         <lightning-output-field
-                    field-name="Name"
+                    field-name={amount}
         ></lightning-output-field>
     </lightning-record-view-form>
-    <lightning-card title="Wire Function" icon-name="standard:contact">
-    <template if:true={record}>
-        <div class="slds-m-around_medium">
-            <p>{name}</p>
-        </div>
-    </template>
-    <template if:true={error}>
-        <p>{error}></p>
-    </template>
-</lightning-card>
+    -->
 </template>
