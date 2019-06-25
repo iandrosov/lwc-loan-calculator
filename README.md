@@ -57,6 +57,14 @@ There are two ways to install LWC Loan Calculator App:
 
 ## Installing Loan Calculator using an Unlocked Package
 
-TBD
+1. Open your existing ORG or [Sign up](https://developer.salesforce.com/signup) for a Developer org and enable My Domain, and deploy it to all users.
 
+1. Click [this link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04t0W0000015brkQAA) to install the unlocked package in your Target org. Intallation Key will be required to install this package `key: `. If installing on the ORG without user/password like Trailhead Playground or token based then use the `<org instance URL>/packaging/installPackage.apexp?p0=04t0W0000015brkQAA`
+
+
+1. Select **Install for All Users**
+
+1. Assign your user a permission set `Loan_Calculator` (This step is needed in case your user do not see the Calculator application in the App Launcher)
+
+1. In App Launcher, select the **Loan Calculator** app.
 ## Issues
