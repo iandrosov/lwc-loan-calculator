@@ -6,8 +6,8 @@ This app makes it simple to add Loan Calculator & Amortization table to Salesfor
 
 There are two ways to install LWC Loan Calculator App:
 
--   [Using Salesforce DX](#installing-permission-navigator-using-salesforce-dx): This is the recommended installation option. Use this option if you are a developer who may want to customize the app or components and may want to contribute to this project code. *To contribute a feature or fix and issue please submit a pull request for review.
--   [Using an Unlocked Package](#installing-permission-navigator-using-an-unlocked-package): This option allows anybody to install and use the Loan Calculator App or components without installing a local development environment.
+-   [Using Salesforce DX](#installing-loan-calculator-using-salesforce-dx): This is the recommended installation option. Use this option if you are a developer who may want to customize the app or components and may want to contribute to this project code. *To contribute a feature or fix and issue please submit a pull request for review.
+-   [Using an Unlocked Package](#installing-loan-calculator-using-an-unlocked-package): This option allows anybody to install and use the Loan Calculator App or components without installing a local development environment.
 
 ## Installing Loan Calculator using Salesforce DX
 
