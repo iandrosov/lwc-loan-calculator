@@ -16,7 +16,7 @@
                 
                 <template if:true={showTotalEscrow}>
                     <lightning-layout-item padding="around-small" size="6">
-                        Total escrows (per month)
+                        <b>Total escrows (per month)</b>
                     </lightning-layout-item>
                     <lightning-layout-item padding="around-small" size="6">
                         <lightning-formatted-number
@@ -29,7 +29,7 @@
 
                 <template if:true={showTotalMonthlyPayment}>
                     <lightning-layout-item padding="around-small" size="6">
-                        Total monthly payment
+                        <b>Total monthly payment (Excluding PMI)</b>
                     </lightning-layout-item>
                     <lightning-layout-item padding="around-small" size="6">
                         <lightning-formatted-number
@@ -122,6 +122,8 @@
 
                 <lightning-layout-item padding="around-small" size="6">
                     Lifetime Interest Savings
+                    <lightning-helptext content="The relative savings will vary over time depending on individual circumstatnces. The longer you retain your property and loan at this rate the more interest savings will be realized."></lightning-helptext>
+                    
                 </lightning-layout-item>
                 <lightning-layout-item padding="around-small" size="6">
                     <lightning-formatted-number

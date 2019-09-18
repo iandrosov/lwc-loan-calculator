@@ -2,12 +2,21 @@ import { LightningElement, api, track, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getTermOptions, getLoanTypeOptions, calculateFHAMI, calculateDiscountFactor, calculatePeriodicInterest, getTodayDate, calclatePIPayment, calculateAmortizationTable } from 'c/lwcMortgage';
 import { fireEvent } from 'c/pubsub';
-//import getSingleOpportunity from '@salesforce/apex/OpportunityController.getSingleOpportunity';
+import { getRecord } from 'lightning/uiRecordApi';
+//import getSingleOpportunity from '@salesforce/apex/OpportunityController.findOpportunity';
 
+const FIELDS = [
+    'Opportunity.Name',
+    'Opportunity.Amount',
+];
 
 export default class LwcLoanValuesInput extends LightningElement {
     @wire(CurrentPageReference) pageRef;
     //@wire(getSingleOpportunity) opportunity;
+    @api recordId;
+
+    @wire(getRecord, { recordId: '$recordId', fields: FIELDS })
+    opportunity;
 
     @track loaded = false;
     @track principal = 0.0; //292000.00;
@@ -28,13 +37,12 @@ export default class LwcLoanValuesInput extends LightningElement {
 
     @track testDate;
 
+    @track inputAmount = 0.0;
     // Read only values
     @track monthlyPayment = '';
     @track loanTermFHAMI = '';
     @track totalLoanAmount = '';
     @track totalEscrowMonthly = '';
-
-    @api recordId;
     
     // Display flags controll options to show input fields
     @api showHOADues = false;
@@ -59,8 +67,27 @@ export default class LwcLoanValuesInput extends LightningElement {
         let queryString = currentPageReference.state;
         //console.log('Query Information ' + JSON.stringify(queryString));
         //console.log('Page Information ' + JSON.stringify(currentPageReference));
-        this.recordId = JSON.stringify(queryString);
+        //this.recordId = JSON.stringify(queryString);
+        if(queryString){
+           let tempData = queryString.fragment;
+           if(tempData){ // Test if fragment exists record ID data param
+              let paramData = tempData.split('=');
+              if(paramData && paramData[1]){ // test the parse of Rec ID
+                this.recordId = paramData[1];
+
+                //this.inputAmount = this.opportunity.data.fields.Amount.value;
+              }
+           }
+        }
     }
+
+    get loanAmount() {
+        //return this.opportunity.data.fields.Amount.value;
+        
+        this.inputAmount = this.opportunity.data.fields.Amount.value;
+        return this.inputAmount;
+    }
+
     get includeLoanAmountOptions() {
         return [
             { label: 'Include in Loan Amount', value: 'include' },

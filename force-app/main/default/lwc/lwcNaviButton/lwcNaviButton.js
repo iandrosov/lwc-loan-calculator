@@ -26,7 +26,7 @@ export default class LwcNaviButton extends NavigationMixin(LightningElement) {
             if (!this.type) this.type = "standard__recordPage";
             if (!this.actionName) this.actionName = 'view';
         }
-        this.pageName = "/lightning/n/Test_Layout#record="+this.recordId+"&name=";
+        this.pageName = "/lightning/n/Test_Layout#record="+this.recordId;
         this.apiName = "Test_Layout";
         /*
         this.type = "standard__navItemPage";
