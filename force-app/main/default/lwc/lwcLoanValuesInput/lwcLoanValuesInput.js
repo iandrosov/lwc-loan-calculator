@@ -139,7 +139,7 @@ export default class LwcLoanValuesInput extends LightningElement {
         var totalEarlyPayments = 0.0;
         var totalInterestPaid = 0.0;            
         var totalPayments = 0.0;    
-    
+        this.loaded = true;
         // Standard formula calculation not using discount factor
         // this.monthlyPayment = calculateMonthlyPayment(
         //    this.principal,
@@ -187,7 +187,7 @@ export default class LwcLoanValuesInput extends LightningElement {
         fireEvent(this.pageRef, 'loanSummaryChange', calculateResultEvent);
         // Publish event with Amortization tabel data for display
         fireEvent(this.pageRef, 'loanAmortizationChange', data.dataResult);
-        
+        this.loaded = false;
     }
 
 }

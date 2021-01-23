@@ -10,7 +10,7 @@
         <target>lightningCommunity__Default</target>
     </targets>
     <targetConfigs>
-        <targetConfig targets="lightning__AppPage, lightning__HomePage, lightning__RecordPage">
+        <targetConfig targets="lightning__AppPage, lightning__HomePage, lightning__RecordPage, lightningCommunity__Default">
             <property name="showAdditionalPrincipal" label="Show Additional Principal" type="Boolean" />
             <property name="showHOADues" label="Show HOA Dues" type="Boolean" />
             <property name="showPaymentsPerYear" label="Show Payments Made per Year" type="Boolean" />

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Deployment script using DX CLI to push selected metadata files to any ORG Sanbox
+# Input parameter specify target org alias for DX testdeploy, acm-demo etc
+
+echo "--- START DEPLOYMENT"
+
+# Push LWC
+sfdx force:source:deploy -m LightningComponentBundle:lwcLoanValuesInput -u acm-demo --wait 10
+sfdx force:source:deploy -m LightningComponentBundle:lwcLoanSummary -u acm-demo --wait 10

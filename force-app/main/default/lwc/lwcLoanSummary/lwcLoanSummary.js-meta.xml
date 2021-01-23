@@ -10,7 +10,7 @@
         <target>lightningCommunity__Default</target>
     </targets>
     <targetConfigs>
-        <targetConfig targets="lightning__AppPage, lightning__HomePage, lightning__RecordPage">
+        <targetConfig targets="lightning__AppPage, lightning__HomePage, lightning__RecordPage, lightningCommunity__Default">
             <property name="showTotalEscrow" label="Show Total Escrows (per month)" type="Boolean" />
             <property name="showTotalMonthlyPayment" label="Show Total monthly payment" type="Boolean" />
             <property name="showTotalEarlyPayments" label="Show Total early payments" type="Boolean" />

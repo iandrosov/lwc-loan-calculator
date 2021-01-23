@@ -10,7 +10,7 @@
         <target>lightningCommunity__Default</target>
     </targets>
     <targetConfigs>
-        <targetConfig targets="lightning__AppPage, lightning__HomePage, lightning__RecordPage">
+        <targetConfig targets="lightning__AppPage, lightning__HomePage, lightning__RecordPage, lightningCommunity__Default">
             <property name="pmtNumber" label="Payment Number" type="String" />
             <property name="pmtDate" label="Payment Date" type="String" />
             <property name="beginBalance" label="Begining Balance" type="String" />
