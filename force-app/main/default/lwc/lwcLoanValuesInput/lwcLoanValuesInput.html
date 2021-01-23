@@ -53,6 +53,7 @@
                 onchange={repaymentStartDateChange}
             ></lightning-input>
 
+            <template if:true={showAdditionalPrincipal}>
             <lightning-input
                 type="number"
                 formatter="currency" 
@@ -60,7 +61,7 @@
                 value={additionalPrincipal}
                 onchange={additionalPrincipalChange}
             ></lightning-input>
-
+            </template>
                         <!-- COMMENETED For simple calculation loan type not used FHA VA etc.
 
             <template if:true={showAdditionalPrincipal}>

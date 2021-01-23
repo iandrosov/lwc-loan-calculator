@@ -11,7 +11,7 @@ export default class LwcLoanValuesInput extends LightningElement {
 
     @track loaded = false;
     @track principal = 0.0; //292000.00;
-    @track loanTermMonth = 0; //360; // default to 30 year term number
+    @track loanTermMonth = 360; // default to 30 year term number
     @track term = 0; //30;
     @track rate = 0; //4.5; //3.25;
     @track paymentPerYear = 12;
