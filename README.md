@@ -61,6 +61,8 @@ There are two ways to install LWC Loan Calculator App:
 
 1. Click [this link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04t0W0000015brkQAA) to install the unlocked package in your Target org. Intallation Key will be required to install this package `key: `. If installing on the ORG without user/password like Trailhead Playground or token based then use the `<org instance URL>/packaging/installPackage.apexp?p0=04t0W0000015brkQAA`
 
+Install New PKG on lwchub
+`https://login.salesforce.com/packaging/installPackage.apexp?p0=04t3h000004pMEjAAM`
 
 1. Select **Install for All Users**
 
@@ -68,3 +70,31 @@ There are two ways to install LWC Loan Calculator App:
 
 1. In App Launcher, select the **Loan Calculator** app.
 ## Issues
+```
+Package Id                     0Ho3h0000004CHSCA2
+Package Version Id
+Subscriber Package Version Id
+Tag                            Release 1.0.1
+Branch
+Created Date                   2021-03-30 16:47
+Installation URL
+=== Errors
+(1) Loan_Calculator: In field: tab - no CustomTab named Loan_Calculator_Page found
+(2) Test_Layout: Property 'mobileReady' not valid in version 50.0
+(3) Admin: In field: tab - no CustomTab named Loan_Calculator_Page found
+(4) Home_Page_Default: Property 'componentInstances' not valid in version 50.0
+(5) Loan_Calculator_Page: Property 'componentInstances' not valid in version 50.0
+(6) Test_Layout: Property 'componentInstances' not valid in version 50.0
+(7) Loan_Calculator_Page: Property 'mobileReady' not valid in version 50.0
+```
+```
+ID                             08c3h0000004CeNAAU
+Status                         Success
+Package Id                     0Ho3h0000004CHSCA2
+Package Version Id             05i3h0000004CQOAA2
+Subscriber Package Version Id  04t3h000004pMEjAAM
+Tag                            Release 1.0.1
+Branch
+Created Date                   2021-03-30 16:52
+Installation URL               https://login.salesforce.com/packaging/installPackage.apexp?p0=04t3h000004pMEjAAM
+```
