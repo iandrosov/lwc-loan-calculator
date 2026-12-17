@@ -3,32 +3,8 @@
         "experimentalDecorators": true,
         "baseUrl": ".",
         "paths": {
-            "c/lwcLoadSpinner": [
-                "lwcLoadSpinner/lwcLoadSpinner.js"
-            ],
-            "c/lwcLoanAmortizationScheduleView": [
-                "lwcLoanAmortizationScheduleView/lwcLoanAmortizationScheduleView.js"
-            ],
-            "c/lwcLoanCalculator": [
-                "lwcLoanCalculator/lwcLoanCalculator.js"
-            ],
-            "c/lwcLoanFooter": [
-                "lwcLoanFooter/lwcLoanFooter.js"
-            ],
-            "c/lwcLoanSummary": [
-                "lwcLoanSummary/lwcLoanSummary.js"
-            ],
-            "c/lwcLoanValuesInput": [
-                "lwcLoanValuesInput/lwcLoanValuesInput.js"
-            ],
-            "c/lwcMortgage": [
-                "lwcMortgage/lwcMortgage.js"
-            ],
-            "c/lwcNaviButton": [
-                "lwcNaviButton/lwcNaviButton.js"
-            ],
-            "c/pubsub": [
-                "pubsub/pubsub.js"
+            "c/*": [
+                "*"
             ]
         }
     },

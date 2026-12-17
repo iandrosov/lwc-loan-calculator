@@ -2,3 +2,69 @@
 .vscode
 .DS_Store
 
+# SF Project files
+.mcp.json
+.sf/
+.sfdx/
+
+# Salesforce CLI local state
+  .sf/
+  .sfdx/
+  .localdevserver/
+  .sfdx-local/
+
+  # Org and deployment artifacts
+  **/.sfdx/
+  **/.sf/
+  deploy-options.json
+  .salesforce/
+  tmp/
+  temp/
+  *.log
+  **/logs/
+  **/*.log
+
+  # Auth and secrets
+  .env
+  .env.*
+  *.key
+  *.crt
+  *.pem
+  server.key
+  assets/server.key.enc
+  **/*.jks
+  sfdx-auth-url*.txt
+  authFile*.txt
+  .mcp.json
+
+  # LWC / Node tooling
+  node_modules/
+  **/node_modules/
+  coverage/
+  jest-results/
+  .eslintcache
+  npm-debug.log*
+  yarn-error.log*
+  package-lock.json   # optional: commit it if you want reproducible installs
+
+  # Build output
+  dist/
+  build/
+  out/
+  *.tgz
+
+  # IDE and OS
+  .vscode/
+  .idea/
+  *.iml
+  .DS_Store
+  Thumbs.db
+  *.swp
+
+  # Salesforce IDE and tooling artifacts
+  .sfdx/tools/
+  **/lwc/**/__tests__/__snapshots__/*.tmp
+  **/.eslintrc.json.bak
+  .apex-replay-debugger/
+  .sfdx/orgs/
+  .sfdx/indexes/
