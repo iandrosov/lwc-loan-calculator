@@ -4,6 +4,14 @@
         <application>Loan_Calculator</application>
         <visible>true</visible>
     </applicationVisibilities>
+    <tabSettings>
+      <tab>Loan_Calculator_Page</tab>
+      <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+      <tab>Test_Layout</tab>
+      <visibility>Visible</visibility>
+    </tabSettings>
     <description>Permission set for Loan Calculator app with related components</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Loan Calculator</label>
