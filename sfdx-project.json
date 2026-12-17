@@ -10,7 +10,7 @@
     ],
     "namespace": "",
     "sfdcLoginUrl": "https://login.salesforce.com",
-    "sourceApiVersion": "45.0",
+    "sourceApiVersion": "66.0",
     "packageAliases": {
         "LoanCalc": "0Ho3h0000004CHSCA2"
     }
