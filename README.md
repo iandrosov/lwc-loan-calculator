@@ -1,6 +1,6 @@
 # Lightning Web Components Loan Calculator App 
 
-This app makes it simple to add Loan Calculator & Amortization table to Salesforce ORG. The app is built with SalesforceDX using Lightning Web Components that only available from Spring 19 release with API version 45.00 and above.
+This app makes it simple to add Loan Calculator & Amortization table to Salesforce ORG. The app is built with SalesforceDX using Lightning Web Components.
 
 ## Installation Instructions
 
@@ -14,14 +14,20 @@ There are two ways to install LWC Loan Calculator App:
 1. Set up your environment. Follow the steps in the [Quick Start: Lightning Web Components](https://trailhead.salesforce.com/content/learn/projects/quick-start-lightning-web-components/) Trailhead project. The steps include:
 
     - Sign up for DEV org and enable Dev Hub
-    - Install the Salesforce CLI
+    - Install the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) (`sf` v2)
     - Install Visual Studio Code
     - Install the Visual Studio Code Salesforce extensions, including the Lightning Web Components extension
 
-1. If you haven't already done so, authenticate with your DEV hub org and provide it with an alias, example (spring19hub):
+1. If you haven't already done so, authenticate with your DEV hub org and provide it with an alias, example (mydevhub):
 
     ```
-    sfdx force:auth:web:login -d -a spring19hub
+    sf org login web --set-default-dev-hub --alias <mydevhub>
+    ```
+
+    Legacy (sfdx v7):
+
+    ```
+    sfdx force:auth:web:login -d -a <mydevhub>
     ```
 
 1. Clone the lwc-loan-calculator repository:
@@ -35,10 +41,22 @@ There are two ways to install LWC Loan Calculator App:
 1. Create a scratch org and provide it with an alias (**lwc-loan-calculator** in the command below):
 
     ```
+    sf org create scratch --set-default --definition-file config/project-scratch-def.json --alias lwc-loan-calculator
+    ```
+
+    Legacy (sfdx v7):
+
+    ```
     sfdx force:org:create -s -f config/project-scratch-def.json -a lwc-loan-calculator
     ```
 
 1. Push the app to your scratch org:
+
+    ```
+    sf project deploy start
+    ```
+
+    Legacy (sfdx v7):
 
     ```
     sfdx force:source:push
@@ -47,10 +65,26 @@ There are two ways to install LWC Loan Calculator App:
 1. Open the scratch org:
 
     ```
+    sf org open
+    ```
+
+    Legacy (sfdx v7):
+
+    ```
     sfdx force:org:open
     ```
+
 1. In the new scratch org permission sets assign Loan Calculator permission set to your system admin user account that grants access to the app and its tabs.
-`sfdx force:user:permset:assign -n Loan_Calculator`
+
+    ```
+    sf org assign permset --name Loan_Calculator
+    ```
+
+    Legacy (sfdx v7):
+
+    ```
+    sfdx force:user:permset:assign -n Loan_Calculator
+    ```
 
 
 1. In App Launcher, select the **Loan Calculator** app.
@@ -59,10 +93,16 @@ There are two ways to install LWC Loan Calculator App:
 
 1. Open your existing ORG or [Sign up](https://developer.salesforce.com/signup) for a Developer org and enable My Domain, and deploy it to all users.
 
-1. Click [this link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04t0W0000015brkQAA) to install the unlocked package in your Target org. Intallation Key will be required to install this package `key: `. If installing on the ORG without user/password like Trailhead Playground or token based then use the `<org instance URL>/packaging/installPackage.apexp?p0=04t0W0000015brkQAA`
+1. Click [this link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04t3h000004pMEjAAM) to install the unlocked package in your Target org. If installing on the ORG like Trailhead Playground or token based then use the `<org instance URL>/packaging/installPackage.apexp?p0=04t3h000004pMEjAAM`
 
-Install New PKG on lwchub
+Install PKG URL 
 `https://login.salesforce.com/packaging/installPackage.apexp?p0=04t3h000004pMEjAAM`
+
+Or install with the Salesforce CLI:
+
+```
+sf package install --package 04t3h000004pMEjAAM --target-org <alias> --wait 10
+```
 
 1. Select **Install for All Users**
 
